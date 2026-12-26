@@ -2863,6 +2863,486 @@
                 padding: 20px;
             }
         }
+                             /* ──────────── ITEM DETAIL POPUP (FULL SCREEN EXACT DESIGN) ──────────── */
+        .item-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--off-white);
+            z-index: 4000;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .item-modal-overlay.open { 
+            opacity: 1; 
+            pointer-events: auto; 
+        }
+
+        /* Close Button */
+        .item-modal-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.1);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5000;
+            color: var(--deep-purple);
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+        .item-modal-close:hover { 
+            background: rgba(0,0,0,0.2); 
+            transform: scale(1.1); 
+        }
+
+        /* Exact Blobs from item.html */
+        .item-modal-overlay .modal-blob {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatBlob 10s ease-in-out infinite;
+        }
+        .item-modal-overlay .blob-pink { background: var(--hot-pink); opacity: 0.4; border-radius: var(--radius-blob); width: 400px; height: 380px; filter: blur(8px); top: -100px; left: -100px; }
+        .item-modal-overlay .blob-lime { background: var(--lime); opacity: 0.5; border-radius: var(--radius-blob3); width: 300px; height: 310px; filter: blur(6px); bottom: 5%; right: -80px; animation-delay: 2s; }
+        .item-modal-overlay .blob-lavender { background: var(--lavender); opacity: 0.4; border-radius: var(--radius-blob2); width: 350px; height: 330px; filter: blur(10px); top: 20%; left: 35%; animation-delay: 4s; }
+        .item-modal-overlay .blob-blue { background: var(--sky-blue); opacity: 0.35; border-radius: var(--radius-blob); width: 250px; height: 260px; filter: blur(6px); top: 60%; right: 5%; animation-delay: 1s; }
+
+        /* Layout */
+        .item-modal-overlay .product-container {
+            max-width: 1200px;
+            margin: 50px auto 100px;
+            padding: 0 5%;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .item-modal-overlay .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            width: 100%;
+        }
+
+        /* LEFT COLUMN */
+        .item-modal-overlay .slider-column {
+            position: sticky;
+            top: 40px;
+            align-self: start;
+            width: 100%;
+        }
+        .item-modal-overlay .item-pills {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .item-modal-overlay .pill {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: var(--font-heading);
+            letter-spacing: 0.03em;
+            box-shadow: var(--card-shadow);
+        }
+        .item-modal-overlay .pill-fresh { background: var(--hot-pink); color: #fff; }
+        .item-modal-overlay .pill-hot { background: var(--lime); color: var(--deep-purple); }
+        .item-modal-overlay .pill-yum { background: var(--sky-blue); color: #fff; }
+
+        .item-modal-overlay .main-image-wrapper {
+            width: 100%;
+            aspect-ratio: 4/4;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--soft-shadow);
+            border: 8px solid var(--white);
+            background: var(--white);
+            touch-action: pan-y;
+            cursor: grab;
+        }
+        .item-modal-overlay .main-image-wrapper:active { cursor: grabbing; }
+        .item-modal-overlay .slider-track {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .item-modal-overlay .slider-track img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            filter: blur(15px);
+            transition: opacity 0.6s ease, filter 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .item-modal-overlay .slider-track img.active {
+            opacity: 1;
+            filter: blur(0);
+            z-index: 2;
+        }
+        .item-modal-overlay .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--deep-purple);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: var(--transition-bounce);
+            z-index: 5;
+        }
+        .item-modal-overlay .slider-nav:hover {
+            background: var(--lime);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .item-modal-overlay .prev-btn { left: 15px; }
+        .item-modal-overlay .next-btn { right: 15px; }
+
+        .item-modal-overlay .dots-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        .item-modal-overlay .dots-container {
+            background: var(--white);
+            border-radius: 50px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .item-modal-overlay .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #d1d5db;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .item-modal-overlay .dot.active {
+            width: 35px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--vibrant-purple), var(--hot-pink));
+        }
+
+        /* RIGHT COLUMN */
+        .item-modal-overlay .details-column {
+            padding-top: 10px;
+            width: 100%;
+        }
+        .item-modal-overlay .item-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 10px;
+            color: var(--deep-purple);
+        }
+        .item-modal-overlay .item-subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        .item-modal-overlay .item-price {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--hot-pink);
+            margin-bottom: 30px;
+            font-weight: 700;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .item-modal-overlay .option-section {
+            margin-bottom: 30px;
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid #f0edf5;
+        }
+        .item-modal-overlay .option-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--deep-purple);
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .item-modal-overlay .option-title span {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: #888;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: #f5f2ff;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .item-modal-overlay .addon-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .item-modal-overlay .addon-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--off-white);
+            border: 2px solid #e8e5f0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .item-modal-overlay .addon-label:hover { border-color: var(--lavender); }
+        .item-modal-overlay .addon-label input { display: none; }
+        .item-modal-overlay .addon-info { display: flex; align-items: center; gap: 10px; }
+        .item-modal-overlay .custom-check {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            transition: var(--transition-smooth);
+            background: #fff;
+        }
+        .item-modal-overlay .addon-label:has(input:checked) {
+            border-color: var(--vibrant-purple);
+            background: #f9f6ff;
+        }
+        .item-modal-overlay .addon-label:has(input:checked) .custom-check {
+            background: var(--vibrant-purple);
+            border-color: var(--vibrant-purple);
+            color: #fff;
+        }
+        .item-modal-overlay .addon-price { color: var(--vibrant-purple); font-weight: 800; }
+
+        .item-modal-overlay .size-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .item-modal-overlay .size-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 10px;
+            background: var(--off-white);
+            border: 2px solid #e8e5f0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            text-align: center;
+        }
+        .item-modal-overlay .size-label:hover { border-color: var(--lavender); }
+        .item-modal-overlay .size-label input { display: none; }
+        .item-modal-overlay .size-name {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--deep-purple);
+            margin-bottom: 4px;
+        }
+        .item-modal-overlay .size-price {
+            font-size: 0.85rem;
+            color: #777;
+            font-weight: 700;
+        }
+        .item-modal-overlay .size-label:has(input:checked) {
+            background: var(--deep-purple);
+            border-color: var(--deep-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(40, 19, 79, 0.2);
+        }
+        .item-modal-overlay .size-label:has(input:checked) .size-name { color: #fff; }
+        .item-modal-overlay .size-label:has(input:checked) .size-price { color: var(--lime); }
+
+        .item-modal-overlay .action-bar {
+            display: flex;
+            flex-direction: column; 
+            gap: 12px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .item-modal-overlay .top-action-row {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+            width: 100%;
+        }
+        .item-modal-overlay .qty-picker {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border-radius: 50px;
+            border: 2px solid #5252523f;
+            padding: 5px;
+            justify-content: space-between; 
+            flex: 1;
+        }
+        .item-modal-overlay .qty-picker button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--off-white);
+            color: var(--deep-purple);
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+        }
+        .item-modal-overlay .qty-picker button:hover {
+            background: var(--vibrant-purple);
+            color: white;
+        }
+                .item-modal-overlay .qty-picker span {
+            width: 40px;
+            text-align: center;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: transparent;
+            font-family: var(--font-body);
+            color: var(--deep-purple);
+            outline: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .item-modal-overlay .total-amount-pill {
+            background: var(--white);
+            border: 2px solid var(--hot-pink);
+            border-radius: 50px;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--hot-pink);
+            white-space: nowrap;
+            width: 50%;
+            box-shadow: 0 4px 15px rgba(243, 75, 155, 0.15);
+        }
+        .item-modal-overlay .btn-add-cart {
+            width: 100%;
+            background: var(--lime);
+            color: var(--deep-purple);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 18px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-bounce);
+            box-shadow: 0 10px 30px rgba(201, 242, 39, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+        .item-modal-overlay .btn-add-cart:hover {
+            transform: translateY(-4px);
+            background: #ddf030;
+            box-shadow: 0 14px 40px rgba(201, 242, 39, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .item-modal-overlay .product-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .item-modal-overlay .slider-column {
+                position: relative;
+                top: 0;
+            }
+            .item-modal-overlay .main-image-wrapper {
+                aspect-ratio: 1;
+            }
+            .item-modal-overlay .addon-grid, .item-modal-overlay .size-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .item-modal-overlay .product-container {
+                padding: 0 4%;
+                margin: 30px auto 60px;
+            }
+            .item-modal-overlay .addon-grid, .item-modal-overlay .size-grid {
+                grid-template-columns: 1fr;
+            }
+            .item-modal-overlay .top-action-row {
+                flex-direction: row; 
+                gap: 8px;
+            }
+            .item-modal-overlay .qty-picker {
+                padding: 4px;
+            }
+            .item-modal-overlay .qty-picker button {
+                width: 35px;
+                height: 35px;
+            }
+            .item-modal-overlay .total-amount-pill {
+                padding: 0 15px;
+                font-size: 1.1rem;
+            }
+            .item-modal-overlay .btn-add-cart {
+                margin-top: 10px;
+                padding: 16px;
+                font-size: 1.1rem;
+            }
+            .item-modal-overlay .item-title {
+                font-size: 2.2rem;
+            }
+            .item-modal-overlay .item-price {
+                font-size: 2rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -3009,7 +3489,7 @@
             </div>
         </div>
     </section>
-
+<svg xmlns="http://www.w3.org/2000/svg" style="margin-top: -5px;" viewBox="0 0 1000 100"><path d="M0 0v60c9 0 18-3 25-10 13-14 36-14 50 0s36 14 50 0c13-14 36-14 50 0s36 14 50 0c13-14 36-14 50 0s36 14 50 0c13-14 36-14 50 0s36 14 50 0c13-14 36-14 50 0s36 14 50 0c13-14 36-14 50 0s36 14 50 0c13-14 36-14 50 0s36 14 50 0c13-14 36-14 50 0s36 14 50 0c13-14 36-14 50 0s37 13 50 0c14-14 37-14 50 0 7 7 16 10 25 10V0H0Z" fill="#28134F"></path></svg>
     <!-- ═══════════════ MENU ═══════════════ -->
     <section class="menu-section" id="menu">
         <div class="menu-blob-deco"></div>
@@ -3259,6 +3739,77 @@
     <div class="order-items" id="orderItems"></div>
 </div>
 
+          <!-- ═══════════════ ITEM DETAIL MODAL ═══════════════ -->
+    <div class="item-modal-overlay" id="itemModalOverlay">
+        
+        <!-- Vibrant Background Blobs -->
+        <div class="modal-blob blob-pink"></div>
+        <div class="modal-blob blob-lime"></div>
+        <div class="modal-blob blob-lavender"></div>
+        <div class="modal-blob blob-blue"></div>
+
+        <button class="item-modal-close" onclick="window._tosoCloseItemModal()"><i class="fa-solid fa-xmark"></i></button>
+
+        <main class="product-container">
+            <div class="product-grid">
+                
+                <!-- LEFT: Pills & Image Slider -->
+                <div class="slider-column">
+                    
+                    <div class="item-pills">
+                        <span class="pill pill-fresh">FRESH</span>
+                        <span class="pill pill-hot">HOT</span>
+                        <span class="pill pill-yum">YUM</span>
+                    </div>
+
+                    <div class="main-image-wrapper" id="modalSwipeArea">
+                        <div class="slider-track" id="modalSliderTrack">
+                            <!-- Images injected dynamically -->
+                        </div>
+                        
+                        <div class="slider-nav prev-btn" onclick="window._tosoMoveSlide(-1)" id="modalPrevBtn" style="display:none;"><i class="fa-solid fa-chevron-left"></i></div>
+                        <div class="slider-nav next-btn" onclick="window._tosoMoveSlide(1)" id="modalNextBtn" style="display:none;"><i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+
+                    <div class="dots-wrapper" id="modalDotsWrapper" style="display:none;">
+                        <div class="dots-container" id="modalSliderDots"></div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT: Product Details -->
+                <div class="details-column">
+                    
+                    <h1 class="item-title" id="modalItemTitle">Item Name</h1>
+                    <p class="item-subtitle" id="modalItemDesc">Description</p>
+                    
+                    <div class="item-price" id="modalItemPrice">PKR 0</div>
+
+                    <div id="modalOptionsContainer"></div>
+
+                    <div class="action-bar">
+                        <div class="top-action-row">
+                            <div class="qty-picker">
+                                <button onclick="window._tosoUpdateModalQty(-1)"><i class="fa-solid fa-minus"></i></button>
+                                <span id="modalQty">1</span>
+                                <button onclick="window._tosoUpdateModalQty(1)"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                            
+                            <div class="total-amount-pill" id="modalTotalPill">
+                                PKR 0
+                            </div>
+                        </div>
+
+                        <button class="btn-add-cart" onclick="window._tosoAddCustomizedToCart()">
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
     <!-- ═══════════════ CHECKOUT MODAL ═══════════════ -->
     <div class="modal-overlay" id="checkoutOverlay">
         <div class="modal" id="checkoutModal"></div>
@@ -3281,14 +3832,14 @@
     <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
 
-          <script src="https://toso-production-f1db.up.railway.app/socket.io/socket.io.js"></script>
+          <script src="https://toso.onrender.com/socket.io/socket.io.js"></script>
 
 
 
     <script>
 (function() {
     
-          const API_BASE = 'https://toso-production-f1db.up.railway.app/api';
+          const API_BASE = 'https://toso.onrender.com/api';
 
 
 
@@ -3389,7 +3940,10 @@ socket.on("chefSpecialUpdated", async (data) => {
                 description: item.description || '',
                 category: item.category,
                 price: Number(item.price),
-                image: item.image || ''
+                image: item.image || '',
+                pageDescription: item.pageDescription || '',
+                gallery: Array.isArray(item.gallery) ? item.gallery : [],
+                options: Array.isArray(item.options) ? item.options : []
             }));
 
         console.log('🍽️ Menu loaded from MongoDB:', menuData);
@@ -3451,7 +4005,10 @@ async function loadSpecialsFromDatabase() {
                 description: item.description || '',
                 price: Number(item.price),
                 image: item.image || '',
-                badge: item.badge || 'SPECIAL'
+                pageDescription: item.pageDescription || '',
+                gallery: Array.isArray(item.gallery) ? item.gallery : [],
+                badge: item.badge || 'SPECIAL',
+                options: Array.isArray(item.options) ? item.options : []
             }));
 
         console.log(
@@ -3514,7 +4071,7 @@ function renderSpecials() {
 
     grid.innerHTML = specialsData.map(item => `
 
-        <div class="special-card">
+                <div class="special-card" style="cursor: pointer;" onclick="window._tosoOpenItemModal('${item.id}', 'special')">
 
             <span class="special-card-badge">
                 ${item.badge}
@@ -3543,9 +4100,9 @@ function renderSpecials() {
                         PKR ${item.price.toLocaleString()}
                     </span>
 
-                    <button
+                                                                                <button
                         class="btn-add"
-                        onclick="window._tosoAddSpecialToCart('${item.id}')"
+                        onclick="event.stopPropagation(); window._tosoQuickAdd('${item.id}', 'special')"
                     >
                         <i class="fa-solid fa-plus"></i>
                         Add
@@ -3559,36 +4116,6 @@ function renderSpecials() {
 
     `).join('');
 }
-
-    // const menuData = [
-    //     { id: 1, name: 'Truffle Fries', description: 'Crispy golden fries tossed in truffle oil & parmesan.', category: 'starters', price: 650, image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 2, name: 'Crispy Chicken Bites', description: 'Bite-sized crunchy chicken with spicy dipping sauce.', category: 'starters', price: 750, image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 3, name: 'Loaded Nachos', description: 'Tortilla chips loaded with cheese, jalapeños & salsa.', category: 'starters', price: 850, image: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 4, name: 'Garlic Parmesan Wings', description: 'Juicy wings coated in garlic parmesan sauce.', category: 'starters', price: 950, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3b1gMiY4p02swAM7HyT_aBbpn_A3g9PeQkFWeF9NPGQ&s=10' },
-    //     { id: 5, name: 'TOSO Signature Steak', description: 'Premium cut grilled to perfection with herb butter.', category: 'main-course', price: 1650, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfxw2EoCRr5NJmMWU1JrnBjv0njQZWEAWjjY5pT87P1w&s=10' },
-    //     { id: 6, name: 'Creamy Mushroom Chicken', description: 'Tender chicken in rich creamy mushroom sauce.', category: 'main-course', price: 1250, image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 7, name: 'Grilled Chicken Platter', description: 'Perfectly grilled chicken served with seasonal vegetables.', category: 'main-course', price: 1050, image: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 8, name: 'Herb Butter Salmon', description: 'Fresh salmon fillet with aromatic herb butter.', category: 'main-course', price: 1550, image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 9, name: 'TOSO Classic Burger', description: 'Double patty, cheddar, lettuce & secret TOSO sauce.', category: 'burgers', price: 850, image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 10, name: 'Smoky BBQ Burger', description: 'Smoky barbecue sauce, crispy onions & beef patty.', category: 'burgers', price: 950, image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 11, name: 'Truffle Mushroom Burger', description: 'Gourmet burger with truffle mayo & sautéed mushrooms.', category: 'burgers', price: 1050, image: 'https://images.unsplash.com/photo-1586816001966-79b736744398?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 12, name: 'Margherita Pizza', description: 'Classic tomato, mozzarella & fresh basil on thin crust.', category: 'pizza', price: 750, image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 13, name: 'TOSO Special Pizza', description: 'Loaded with pepperoni, olives, bell peppers & mushrooms.', category: 'pizza', price: 1050, image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 14, name: 'Spicy Chicken Pizza', description: 'Fiery chicken with jalapeños & spicy tomato base.', category: 'pizza', price: 950, image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 15, name: 'Creamy Alfredo', description: 'Fettuccine in rich, creamy Alfredo sauce with garlic.', category: 'pasta', price: 850, image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 16, name: 'Arrabbiata', description: 'Penne in spicy tomato sauce with red chili & basil.', category: 'pasta', price: 750, image: 'https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 17, name: 'Truffle Pasta', description: 'Luxurious pasta with black truffle & parmesan cream.', category: 'pasta', price: 1150, image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 18, name: 'Chocolate Lava Cake', description: 'Warm chocolate cake with a gooey molten center.', category: 'desserts', price: 650, image: 'data:image/jpeg;base64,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' },
-    //     { id: 19, name: 'Tiramisu', description: 'Classic Italian layered coffee dessert with mascarpone.', category: 'desserts', price: 550, image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 20, name: 'Cheesecake', description: 'Creamy New York style cheesecake with berry compote.', category: 'desserts', price: 750, image: 'https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 21, name: 'Fresh Lemonade', description: 'Zesty homemade lemonade with a hint of mint.', category: 'drinks', price: 350, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmMHE6qXMwZkdrQwrOtd-71xcMvbBq7C4lDu_3yfcEJA&s=10r' },
-    //     { id: 22, name: 'Berry Mojito', description: 'Refreshing mocktail with mixed berries & lime.', category: 'drinks', price: 450, image: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 23, name: 'Iced Coffee', description: 'Smooth cold brew served over ice with creamy foam.', category: 'drinks', price: 400, image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 24, name: 'Signature TOSO Cooler', description: 'Our secret blend of tropical fruits — a must-try!', category: 'drinks', price: 500, image: 'https://images.unsplash.com/photo-1543253687-c931c8e01820?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 25, name: 'Wagyu Beef Burger', description: 'Premium wagyu patty with truffle aioli & aged cheddar.', category: 'burgers', price: 1950, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 26, name: 'Lobster Linguine', description: 'Succulent lobster tail in rich garlic butter & white wine sauce.', category: 'pasta', price: 2450, image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=300&fit=crop&crop=center' },
-    //     { id: 27, name: 'Mango Passion Cheesecake', description: 'Silky cheesecake with fresh mango coulis & passion fruit glaze.', category: 'desserts', price: 850, image: 'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=400&h=300&fit=crop&crop=center' },
-    // ];
 
     const categories = [
         { key: 'all', label: 'All' },
@@ -3788,8 +4315,13 @@ function updateQty(id, delta) {
             itemsContainer.innerHTML = cart.map(item => `
                 <div class="cart-item">
                   <img src="${item.image}" alt="${item.name}" class="cart-item-img" loading="lazy">
-                  <div class="cart-item-info">
+                                    <div class="cart-item-info">
                     <h4>${item.name}</h4>
+                    ${(item.selectedOptions && item.selectedOptions.length > 0) ? `
+                        <div style="font-size:0.7rem;color:#666;margin-bottom:4px;line-height:1.3;">
+                            ${item.selectedOptions.map(g => g.selection.map(s => s.name).join(', ')).join(' · ')}
+                        </div>
+                    ` : ''}
                     <span class="cart-item-price">PKR ${item.price.toLocaleString()}</span>
                   </div>
                   <div class="cart-qty-controls">
@@ -3961,13 +4493,14 @@ function updateQty(id, delta) {
             submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Placing Order...';
         }
 
-        // Build items for backend
+                // Build items for backend
         const orderItems = cart.map(item => ({
             productId: item.id,
             name: item.name,
             price: Number(item.price),
             quantity: Number(item.qty),
-            image: item.image || ''
+            image: item.image || '',
+            selectedOptions: item.selectedOptions || []
         }));
 
              const orderData = {
@@ -4098,7 +4631,7 @@ function updateQty(id, delta) {
     }
 
     grid.innerHTML = filtered.map(item => `
-        <div class="menu-card" style="animation: fadeIn 0.4s ease;">
+                <div class="menu-card" style="animation: fadeIn 0.4s ease; cursor: pointer;" onclick="window._tosoOpenItemModal('${item.id}', 'menu')">
             <img
                 src="${item.image}"
                 alt="${item.name}"
@@ -4118,9 +4651,9 @@ function updateQty(id, delta) {
                         PKR ${Number(item.price).toLocaleString()}
                     </span>
 
-                    <button
+                                                                                <button
                         class="btn-add"
-                        onclick="window._tosoAddToCart('${item.id}')"
+                        onclick="event.stopPropagation(); window._tosoQuickAdd('${item.id}', 'menu')"
                     >
                         <i class="fa-solid fa-plus"></i>
                         Add
@@ -4131,6 +4664,295 @@ function updateQty(id, delta) {
     `).join('');
 }
 
+        // ========================================
+    // ITEM DETAIL MODAL LOGIC
+    // ========================================
+    let activeModalItem = null;
+    let modalQty = 1;
+    let modalSelectedOptions = {};
+    let modalCurrentSlide = 0;
+    let modalImages = [];
+
+    window._tosoOpenItemModal = function(id, type = 'menu') {
+        let item;
+        if (type === 'menu') {
+            item = menuData.find(m => String(m.id) === String(id));
+        } else if (type === 'special') {
+            item = specialsData.find(s => String(s.id) === String(id));
+        }
+        if (!item) return;
+
+        activeModalItem = item;
+        modalQty = 1;
+        modalSelectedOptions = {};
+        modalCurrentSlide = 0;
+
+        // Populate text
+        document.getElementById('modalItemTitle').textContent = item.name;
+        document.getElementById('modalItemDesc').textContent = item.pageDescription || item.description || "No description available.";
+        document.getElementById('modalQty').value = modalQty;
+
+        // Setup Image Slider (Currently uses 1 image, ready for galleries later)
+                        // Combine Main Image + Gallery
+        modalImages = [];
+        
+        if (item.image) {
+            modalImages.push(item.image);
+        }
+        
+        if (Array.isArray(item.gallery) && item.gallery.length > 0) {
+            item.gallery.forEach(img => {
+                // Prevent duplicate images if the main image is also in the gallery
+                if (img !== item.image) {
+                    modalImages.push(img);
+                }
+            });
+        }
+
+        // Fallback if no images exist at all
+        if (modalImages.length === 0) {
+            modalImages.push('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=600&fit=crop');
+        }
+        
+        const track = document.getElementById('modalSliderTrack');
+        const dotsContainer = document.getElementById('modalSliderDots');
+        track.innerHTML = '';
+        dotsContainer.innerHTML = '';
+
+        modalImages.forEach((imgSrc, index) => {
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            if (index === 0) img.classList.add('active');
+            track.appendChild(img);
+
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (index === 0 ? ' active' : '');
+            dot.onclick = () => window._tosoGoToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+
+        // Show/Hide slider controls based on image count
+        if (modalImages.length > 1) {
+            document.getElementById('modalPrevBtn').style.display = 'flex';
+            document.getElementById('modalNextBtn').style.display = 'flex';
+            document.getElementById('modalDotsWrapper').style.display = 'flex';
+        } else {
+            document.getElementById('modalPrevBtn').style.display = 'none';
+            document.getElementById('modalNextBtn').style.display = 'none';
+            document.getElementById('modalDotsWrapper').style.display = 'none';
+        }
+
+        const container = document.getElementById('modalOptionsContainer');
+        container.innerHTML = '';
+
+        if (Array.isArray(item.options) && item.options.length > 0) {
+            item.options.forEach(group => {
+                if (group.type === 'single') {
+                    modalSelectedOptions[group.id] = null; 
+                } else {
+                    modalSelectedOptions[group.id] = []; 
+                }
+
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'option-section';
+                
+                const titleEl = document.createElement('h3');
+                titleEl.className = 'option-title';
+                titleEl.innerHTML = `${group.label} <span>${group.required ? 'Required' : 'Optional'}</span>`;
+                sectionEl.appendChild(titleEl);
+
+                const gridEl = document.createElement('div');
+                gridEl.className = group.type === 'single' ? 'size-grid' : 'addon-grid';
+
+                group.items.forEach(opt => {
+                    const label = document.createElement('label');
+                    label.className = group.type === 'single' ? 'size-label' : 'addon-label';
+                    
+                    const input = document.createElement('input');
+                    input.type = group.type === 'single' ? 'radio' : 'checkbox';
+                    input.name = `modal_group_${group.id}`;
+                    
+                    if (group.type === 'single' && group.required && !modalSelectedOptions[group.id]) {
+                        input.checked = true;
+                        modalSelectedOptions[group.id] = opt;
+                    }
+
+                    input.addEventListener('change', (e) => {
+                        if (group.type === 'single') {
+                            modalSelectedOptions[group.id] = opt;
+                        } else {
+                            if (e.target.checked) {
+                                modalSelectedOptions[group.id].push(opt);
+                            } else {
+                                modalSelectedOptions[group.id] = modalSelectedOptions[group.id].filter(o => o.name !== opt.name);
+                            }
+                        }
+                        updateModalTotal();
+                    });
+
+                    label.appendChild(input);
+
+                    if (group.type === 'single') {
+                        const nameSpan = document.createElement('span');
+                        nameSpan.className = 'size-name';
+                        nameSpan.textContent = opt.name;
+                        label.appendChild(nameSpan);
+
+                        const priceSpan = document.createElement('span');
+                        priceSpan.className = 'size-price';
+                        priceSpan.textContent = opt.price > 0 ? `+ ${opt.price}` : 'Base';
+                        label.appendChild(priceSpan);
+                    } else {
+                        const infoDiv = document.createElement('div');
+                        infoDiv.className = 'addon-info';
+                        
+                        const checkDiv = document.createElement('div');
+                        checkDiv.className = 'custom-check';
+                        checkDiv.innerHTML = '<i class="fa-solid fa-check"></i>';
+                        infoDiv.appendChild(checkDiv);
+                        
+                        const nameSpan = document.createElement('span');
+                        nameSpan.textContent = opt.name;
+                        infoDiv.appendChild(nameSpan);
+                        
+                        label.appendChild(infoDiv);
+
+                        const priceSpan = document.createElement('span');
+                        priceSpan.className = 'addon-price';
+                        priceSpan.textContent = opt.price > 0 ? `+ ${opt.price}` : 'Free';
+                        label.appendChild(priceSpan);
+                    }
+
+                    gridEl.appendChild(label);
+                });
+
+                sectionEl.appendChild(gridEl);
+                container.appendChild(sectionEl);
+            });
+        } else {
+            container.innerHTML = '<div style="color:#888;font-size:0.9rem;font-style:italic;margin-bottom:20px;">No customizations available for this item.</div>';
+        }
+
+        updateModalTotal();
+        document.getElementById('itemModalOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    };
+
+    window._tosoCloseItemModal = function() {
+        document.getElementById('itemModalOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+        activeModalItem = null;
+    };
+
+    window._tosoMoveSlide = function(direction) {
+        modalCurrentSlide = (modalCurrentSlide + direction + modalImages.length) % modalImages.length;
+        window._tosoGoToSlide(modalCurrentSlide);
+    };
+
+    window._tosoGoToSlide = function(index) {
+        modalCurrentSlide = index;
+        const imgs = document.querySelectorAll('#modalSliderTrack img');
+        const dots = document.querySelectorAll('#modalSliderDots .dot');
+        
+        imgs.forEach((img, i) => {
+            img.classList.toggle('active', i === index);
+        });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+    };
+
+    window._tosoUpdateModalQty = function(delta) {
+        if (modalQty + delta >= 1 && modalQty + delta <= 20) {
+            modalQty += delta;
+            document.getElementById('modalQty').textContent = modalQty;
+            updateModalTotal();
+        }
+    };
+
+    function updateModalTotal() {
+        if (!activeModalItem) return;
+        
+        let singleTotal = activeModalItem.price;
+        
+        Object.keys(modalSelectedOptions).forEach(groupId => {
+            const sel = modalSelectedOptions[groupId];
+            if (Array.isArray(sel)) {
+                sel.forEach(opt => { singleTotal += opt.price; });
+            } else if (sel) {
+                singleTotal += sel.price;
+            }
+        });
+
+        const total = singleTotal * modalQty;
+        const formatted = `PKR ${total.toLocaleString()}`;
+        
+        document.getElementById('modalItemPrice').textContent = formatted;
+        document.getElementById('modalTotalPill').textContent = formatted;
+    }
+
+    window._tosoAddCustomizedToCart = function() {
+        if (!activeModalItem) return;
+
+        const missingGroups = [];
+        if (Array.isArray(activeModalItem.options)) {
+            activeModalItem.options.forEach(g => {
+                if (g.type === 'single' && g.required && !modalSelectedOptions[g.id]) {
+                    missingGroups.push(g.label);
+                }
+            });
+        }
+
+        if (missingGroups.length > 0) {
+            showToast(`Please select: ${missingGroups.join(', ')}`, 'error');
+            return;
+        }
+
+        const formattedOptions = [];
+        if (Array.isArray(activeModalItem.options)) {
+            activeModalItem.options.forEach(g => {
+                const sel = modalSelectedOptions[g.id];
+                if (!sel) return;
+                
+                const selectionArray = Array.isArray(sel) ? sel : [sel];
+                if (selectionArray.length === 0) return;
+
+                formattedOptions.push({
+                    groupLabel: g.label,
+                    groupType: g.type,
+                    selection: selectionArray.map(s => ({ name: s.name, price: s.price }))
+                });
+            });
+        }
+
+        let singleTotal = activeModalItem.price;
+        formattedOptions.forEach(g => {
+            g.selection.forEach(s => { singleTotal += s.price; });
+        });
+
+        const existing = cart.find(item => {
+            if (item.id !== activeModalItem.id) return false;
+            return JSON.stringify(item.selectedOptions) === JSON.stringify(formattedOptions);
+        });
+        
+        if (existing) {
+            existing.qty += modalQty;
+        } else {
+            cart.push({
+                ...activeModalItem,
+                qty: modalQty,
+                price: singleTotal, 
+                selectedOptions: formattedOptions
+            });
+        }
+
+        saveCart();
+        updateCartUI();
+        window._tosoCloseItemModal();
+        openCart();
+        showToast(`${activeModalItem.name} added to your order.`, 'success');
+    };
+
     window._tosoAddToCart = function(id) {
     const item = menuData.find(m => String(m.id) === String(id));
 
@@ -4138,6 +4960,63 @@ function updateQty(id, delta) {
         addToCart(item);
     }
 };
+
+        window._tosoQuickAdd = function(id, type) {
+        let item;
+        if (type === 'menu') {
+            item = menuData.find(m => String(m.id) === String(id));
+        } else {
+            item = specialsData.find(s => String(s.id) === String(id));
+        }
+        if (!item) return;
+
+        let singleTotal = item.price;
+        const formattedOptions = [];
+        let hasDefaults = false;
+
+        // Automatically select the FIRST option for any REQUIRED single-choice group (like Size)
+        if (Array.isArray(item.options)) {
+            item.options.forEach(g => {
+                if (g.type === 'single' && g.required && g.items.length > 0) {
+                    const defaultOpt = g.items[0];
+                    singleTotal += defaultOpt.price;
+                    formattedOptions.push({
+                        groupLabel: g.label,
+                        groupType: g.type,
+                        selection: [{ name: defaultOpt.name, price: defaultOpt.price }]
+                    });
+                    hasDefaults = true;
+                }
+            });
+        }
+
+        // Check if this exact item + options is already in cart
+        const existing = cart.find(c => {
+            if (c.id !== item.id) return false;
+            return JSON.stringify(c.selectedOptions) === JSON.stringify(formattedOptions);
+        });
+
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({
+                ...item,
+                qty: 1,
+                price: singleTotal,
+                selectedOptions: formattedOptions
+            });
+        }
+
+        saveCart();
+        updateCartUI();
+        
+        // Single, clear notification
+        if (hasDefaults) {
+            showToast(`${item.name} added with standard options.`, 'success');
+        } else {
+            showToast(`${item.name} added to cart.`, 'success');
+        }
+    };
 
 window._tosoAddSpecialToCart = function(id) {
 
@@ -4473,6 +5352,9 @@ const message =
     document.getElementById('checkoutOverlay').addEventListener('click', function(e) {
         if (e.target === this) window._tosoCloseCheckout();
     });
+        document.getElementById('itemModalOverlay').addEventListener('click', function(e) {
+        if (e.target === this) window._tosoCloseItemModal();
+    });
 
     // ──────────── LIGHTBOX EVENTS ────────────
     document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
@@ -4482,6 +5364,8 @@ const message =
         if (e.target === this) closeLightbox();
     });
     document.addEventListener('keydown', function(e) {
+        const itemModalOpen = document.getElementById('itemModalOverlay').classList.contains('open');
+                    if (itemModalOpen) window._tosoCloseItemModal();
         const lightboxOpen = document.getElementById('lightboxOverlay').classList.contains('open');
         const checkoutOpen = document.getElementById('checkoutOverlay').classList.contains('open');
         if (e.key === 'Escape') {
@@ -4785,12 +5669,17 @@ window._tosoCancelOrder = async function(orderNumber) {
     ${(order.items || []).map(item => {
 
         const menuItem = menuData.find(
-            product => String(product.id) === String(item.productId)
-        );
+    product => String(product.id) === String(item.productId)
+);
 
-        const itemImage =
-            menuItem?.image ||
-            'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop';
+const specialItem = specialsData.find(
+    special => String(special.id) === String(item.productId)
+);
+
+const itemImage =
+    menuItem?.image ||
+    specialItem?.image ||
+    'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop';
 
         return `
             <div class="order-item-row">

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOSO — Signature Dish</title>
+    
+    <!-- Exact Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ──────────── EXACT TOSO VARIABLES ──────────── */
+        :root {
+            --deep-purple: #28134F;
+            --vibrant-purple: #6737C7;
+            --lavender: #A98BE8;
+            --hot-pink: #F34B9B;
+            --coral: #FF665F;
+            --bright-orange: #FFAA22;
+            --lime: #C9F227;
+            --sky-blue: #48B9E8;
+            --off-white: #FFFDF8;
+            --dark-text: #171329;
+            --white: #FFFFFF;
+            --soft-shadow: 0 8px 32px rgba(23, 19, 41, 0.08);
+            --card-shadow: 0 4px 20px rgba(23, 19, 41, 0.06);
+            --font-heading: 'Fredoka', 'Baloo 2', sans-serif;
+            --font-body: 'Nunito', 'DM Sans', sans-serif;
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 32px;
+            --radius-xl: 48px;
+            --radius-blob: 60% 40% 55% 45% / 45% 55% 40% 60%;
+            --radius-blob2: 40% 60% 50% 50% / 55% 40% 60% 45%;
+            --radius-blob3: 55% 45% 60% 40% / 40% 55% 45% 60%;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* FIX: overflow-x: clip allows position: sticky to work, unlike hidden */
+        html {
+            overflow-x: clip;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-text);
+            background-color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: clip; /* FIX applied here too */
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--deep-purple);
+        }
+
+        button {
+            cursor: pointer;
+            font-family: var(--font-body);
+            border: none;
+            outline: none;
+        }
+
+        /* ──────────── VIBRANT TOSO BLOBS ──────────── */
+        .blob {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatBlob 10s ease-in-out infinite;
+        }
+        .blob-pink { background: var(--hot-pink); opacity: 0.4; border-radius: var(--radius-blob); width: 400px; height: 380px; filter: blur(8px); top: -100px; left: -100px; }
+        .blob-lime { background: var(--lime); opacity: 0.5; border-radius: var(--radius-blob3); width: 300px; height: 310px; filter: blur(6px); bottom: 5%; right: -80px; animation-delay: 2s; }
+        .blob-lavender { background: var(--lavender); opacity: 0.4; border-radius: var(--radius-blob2); width: 350px; height: 330px; filter: blur(10px); top: 20%; left: 35%; animation-delay: 4s; }
+        .blob-blue { background: var(--sky-blue); opacity: 0.35; border-radius: var(--radius-blob); width: 250px; height: 260px; filter: blur(6px); top: 60%; right: 5%; animation-delay: 1s; }
+        
+        @keyframes floatBlob {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            25% { transform: translate(20px, -25px) rotate(4deg) scale(1.05); }
+            50% { transform: translate(-15px, 20px) rotate(-3deg) scale(0.95); }
+            75% { transform: translate(-20px, -15px) rotate(2deg) scale(1.02); }
+        }
+
+        /* ──────────── MAIN E-COMMERCE LAYOUT ──────────── */
+        .product-container {
+            max-width: 1200px;
+            margin: 50px auto 100px;
+            padding: 0 5%;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            width: 100%;
+        }
+
+        /* ──────────── LEFT COLUMN: PILLS & IMAGE SLIDER ──────────── */
+        .slider-column {
+            position: sticky;
+            top: 40px; /* Adjust this to center it better on your screen */
+            align-self: start;
+            width: 100%;
+        }
+
+        .item-pills {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .pill {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: var(--font-heading);
+            letter-spacing: 0.03em;
+            box-shadow: var(--card-shadow);
+        }
+        .pill-fresh { background: var(--hot-pink); color: #fff; }
+        .pill-hot { background: var(--lime); color: var(--deep-purple); }
+        .pill-yum { background: var(--sky-blue); color: #fff; }
+
+        /* Image Wrapper for Blur/Fade Effect */
+        .main-image-wrapper {
+            width: 100%;
+            aspect-ratio: 4/4;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--soft-shadow);
+            border: 8px solid var(--white);
+            background: var(--white);
+            touch-action: pan-y;
+            cursor: grab;
+        }
+        
+        .main-image-wrapper:active {
+            cursor: grabbing;
+        }
+
+        .slider-track {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slider-track img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            filter: blur(15px);
+            transition: opacity 0.6s ease, filter 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .slider-track img.active {
+            opacity: 1;
+            filter: blur(0);
+            z-index: 2;
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--deep-purple);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: var(--transition-bounce);
+            z-index: 5;
+        }
+        .slider-nav:hover {
+            background: var(--lime);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .prev-btn { left: 15px; }
+        .next-btn { right: 15px; }
+
+        /* White Pill Dots Container */
+        .dots-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .dots-container {
+            background: var(--white);
+            border-radius: 50px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #d1d5db;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            width: 35px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--vibrant-purple), var(--hot-pink));
+        }
+
+        /* ──────────── RIGHT COLUMN: DETAILS ──────────── */
+        .details-column {
+            padding-top: 10px;
+            width: 100%;
+        }
+
+        .item-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 10px;
+        }
+        
+        .item-subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .item-price {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--hot-pink);
+            margin-bottom: 30px;
+            font-weight: 700;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .option-section {
+            margin-bottom: 30px;
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid #f0edf5;
+        }
+
+        .option-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--deep-purple);
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .option-title span {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: #888;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: #f5f2ff;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* Addons Grid */
+        .addon-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .addon-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--off-white);
+            border: 2px solid #e8e5f0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .addon-label:hover {
+            border-color: var(--lavender);
+        }
+        .addon-label input { display: none; }
+        
+        .addon-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .custom-check {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            transition: var(--transition-smooth);
+            background: #fff;
+        }
+        
+        .addon-label:has(input:checked) {
+            border-color: var(--vibrant-purple);
+            background: #f9f6ff;
+        }
+        .addon-label:has(input:checked) .custom-check {
+            background: var(--vibrant-purple);
+            border-color: var(--vibrant-purple);
+            color: #fff;
+        }
+        
+        .addon-price {
+            color: var(--vibrant-purple);
+            font-weight: 800;
+        }
+
+        /* Sizes Grid */
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .size-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 10px;
+            background: var(--off-white);
+            border: 2px solid #e8e5f0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            text-align: center;
+        }
+        .size-label:hover {
+            border-color: var(--lavender);
+        }
+        .size-label input { display: none; }
+        
+        .size-name {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--deep-purple);
+            margin-bottom: 4px;
+        }
+        .size-price {
+            font-size: 0.85rem;
+            color: #777;
+            font-weight: 700;
+        }
+        
+        .size-label:has(input:checked) {
+            background: var(--deep-purple);
+            border-color: var(--deep-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(40, 19, 79, 0.2);
+        }
+        .size-label:has(input:checked) .size-name {
+            color: #fff;
+        }
+        .size-label:has(input:checked) .size-price {
+            color: var(--lime);
+        }
+
+        /* ──────────── ACTION BAR LAYOUT ──────────── */
+        .action-bar {
+            display: flex;
+            flex-direction: column; 
+            gap: 12px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* Row 1: Qty and Price Pill */
+        .top-action-row {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .qty-picker {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border-radius: 50px;
+            border: 2px solid #5252523f;
+            padding: 5px;
+            justify-content: space-between; 
+            flex: 1;
+        }
+
+        .qty-picker button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--off-white);
+            color: var(--deep-purple);
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-picker button:hover {
+            background: var(--vibrant-purple);
+            color: white;
+        }
+
+        .qty-picker input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: transparent;
+            font-family: var(--font-body);
+            color: var(--deep-purple);
+            outline: none;
+        }
+
+        /* Total Amount Pill */
+        .total-amount-pill {
+            background: var(--white);
+            border: 2px solid var(--hot-pink);
+            border-radius: 50px;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--hot-pink);
+            white-space: nowrap;
+            width: 50%;
+            box-shadow: 0 4px 15px rgba(243, 75, 155, 0.15);
+        }
+
+        /* Row 2: Add to Cart Button */
+        .btn-add-cart {
+            width: 100%;
+            background: var(--lime);
+            color: var(--deep-purple);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 18px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-bounce);
+            box-shadow: 0 10px 30px rgba(201, 242, 39, 0.4);
+        }
+        .btn-add-cart:hover {
+            transform: translateY(-4px);
+            background: #ddf030;
+            box-shadow: 0 14px 40px rgba(201, 242, 39, 0.6);
+        }
+
+        /* ──────────── RESPONSIVE ──────────── */
+        @media (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .slider-column {
+                position: relative; /* Disables sticky on mobile */
+                top: 0;
+            }
+            .main-image-wrapper {
+                aspect-ratio: 1;
+            }
+            .addon-grid, .size-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .product-container {
+                padding: 0 4%;
+                margin: 30px auto 60px;
+            }
+            .addon-grid, .size-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-action-row {
+                flex-direction: row; 
+                gap: 8px;
+            }
+            .qty-picker {
+                padding: 4px;
+            }
+            .qty-picker button {
+                width: 35px;
+                height: 35px;
+            }
+            .total-amount-pill {
+                padding: 0 15px;
+                font-size: 1.1rem;
+            }
+            .btn-add-cart {
+                margin-top: 10px;
+                padding: 16px;
+                font-size: 1.1rem;
+            }
+            .item-title {
+                font-size: 2.2rem;
+            }
+            .item-price {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Vibrant Background Blobs -->
+    <div class="blob blob-pink"></div>
+    <div class="blob blob-lime"></div>
+    <div class="blob blob-lavender"></div>
+    <div class="blob blob-blue"></div>
+
+    <!-- Main Product Layout -->
+    <main class="product-container">
+        <div class="product-grid">
+            
+            <!-- LEFT: Pills & Image Slider -->
+            <div class="slider-column">
+                
+                <div class="item-pills">
+                    <span class="pill pill-fresh">FRESH</span>
+                    <span class="pill pill-hot">HOT</span>
+                    <span class="pill pill-yum">YUM</span>
+                </div>
+
+                <div class="main-image-wrapper" id="swipeArea">
+                    <div class="slider-track" id="sliderTrack">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1000&auto=format&fit=crop" alt="Gourmet Burger Front" class="active">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDGsW4DHN1VaURDxLe-maWYBRp8UJxAPpDNIvf06IkRg&s=10" alt="Gourmet Burger Side">
+                        <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?q=80&w=1000&auto=format&fit=crop" alt="Gourmet Burger Closeup">
+                    </div>
+                    
+                    <div class="slider-nav prev-btn" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></div>
+                    <div class="slider-nav next-btn" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+
+                <!-- White Pill Dots Container -->
+                <div class="dots-wrapper">
+                    <div class="dots-container" id="sliderDots"></div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT: Product Details -->
+            <div class="details-column">
+                
+                <!-- 1. Name & Subheading -->
+                <h1 class="item-title">The Ultimate Wagyu</h1>
+                <p class="item-subtitle">Premium Wagyu beef patty, melted aged cheddar, house-made truffle sauce, and crisp fresh lettuce on a toasted brioche bun.</p>
+
+                <!-- Static Price below subtitle -->
+                <div class="item-price">
+                    PKR 1,500
+                </div>
+
+                <!-- 2. Add-ons -->
+                <div class="option-section">
+                    <h3 class="option-title">Make it Extra <span>Optional</span></h3>
+                    <div class="addon-grid">
+                        
+                        <label class="addon-label">
+                            <input type="checkbox" class="addon-checkbox" value="200">
+                            <div class="addon-info">
+                                <div class="custom-check"><i class="fa-solid fa-check"></i></div>
+                                <span>Extra Cheese</span>
+                            </div>
+                            <span class="addon-price">+ 200</span>
+                        </label>
+
+                        <label class="addon-label">
+                            <input type="checkbox" class="addon-checkbox" value="300">
+                            <div class="addon-info">
+                                <div class="custom-check"><i class="fa-solid fa-check"></i></div>
+                                <span>Truffle Fries</span>
+                            </div>
+                            <span class="addon-price">+ 300</span>
+                        </label>
+
+                        <label class="addon-label">
+                            <input type="checkbox" class="addon-checkbox" value="150">
+                            <div class="addon-info">
+                                <div class="custom-check"><i class="fa-solid fa-check"></i></div>
+                                <span>Beef Bacon</span>
+                            </div>
+                            <span class="addon-price">+ 150</span>
+                        </label>
+
+                        <label class="addon-label">
+                            <input type="checkbox" class="addon-checkbox" value="100">
+                            <div class="addon-info">
+                                <div class="custom-check"><i class="fa-solid fa-check"></i></div>
+                                <span>Jalapenos</span>
+                            </div>
+                            <span class="addon-price">+ 100</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 3. Sizes -->
+                <div class="option-section">
+                    <h3 class="option-title">Choose Your Size <span>Required</span></h3>
+                    <div class="size-grid">
+                        
+                        <label class="size-label">
+                            <input type="radio" name="size" value="0" checked>
+                            <span class="size-name">Regular</span>
+                            <span class="size-price">Base</span>
+                        </label>
+
+                        <label class="size-label">
+                            <input type="radio" name="size" value="250">
+                            <span class="size-name">Double</span>
+                            <span class="size-price">+ 250</span>
+                        </label>
+
+                        <label class="size-label">
+                            <input type="radio" name="size" value="500">
+                            <span class="size-name">Family</span>
+                            <span class="size-price">+ 500</span>
+                        </label>
+
+                    </div>
+                </div>
+
+                <!-- 4. ACTION BAR LAYOUT -->
+                <div class="action-bar">
+                    <!-- Row 1: Qty and Price Pill -->
+                    <div class="top-action-row">
+                        <div class="qty-picker">
+                            <button onclick="updateQty(-1)"><i class="fa-solid fa-minus"></i></button>
+                            <input type="text" id="qtyInput" value="1" readonly>
+                            <button onclick="updateQty(1)"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        
+                        <!-- This pill updates dynamically with addons/qty -->
+                        <div class="total-amount-pill" id="actionPriceDisplay">
+                            PKR 1,500
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Add to Cart Button -->
+                    <button class="btn-add-cart" onclick="addToCart()">
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- BLUR SLIDER & DOTS LOGIC ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slider-track img');
+        const dotsContainer = document.getElementById('sliderDots');
+
+        // Generate dots
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if(index === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlider() {
+            slides.forEach((img, index) => {
+                img.classList.toggle('active', index === currentSlide);
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function moveSlide(direction) {
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        // --- SWIPE / DRAG LOGIC ---
+        const swipeArea = document.getElementById('swipeArea');
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        swipeArea.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        swipeArea.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, {passive: true});
+
+        let isDragging = false;
+        swipeArea.addEventListener('mousedown', e => {
+            isDragging = true;
+            touchStartX = e.screenX;
+        });
+
+        swipeArea.addEventListener('mouseup', e => {
+            if(!isDragging) return;
+            isDragging = false;
+            touchEndX = e.screenX;
+            handleSwipe();
+        });
+
+        swipeArea.addEventListener('mouseleave', () => {
+            isDragging = false;
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                moveSlide(1);
+            }
+            if (touchEndX > touchStartX + swipeThreshold) {
+                moveSlide(-1);
+            }
+        }
+
+        // --- QUANTITY LOGIC ---
+        let quantity = 1;
+        const qtyInput = document.getElementById('qtyInput');
+
+        function updateQty(change) {
+            if (quantity + change >= 1 && quantity + change <= 20) {
+                quantity += change;
+                qtyInput.value = quantity;
+                calculateTotal();
+            }
+        }
+
+        // --- PRICING LOGIC ---
+        const basePrice = 1500; 
+        const checkboxes = document.querySelectorAll('.addon-checkbox');
+        const sizeRadios = document.querySelectorAll('input[name="size"]');
+        
+        // We only target the action price display now to keep the main price static
+        const actionPriceDisplay = document.getElementById('actionPriceDisplay');
+
+        function calculateTotal() {
+            let singleItemTotal = basePrice;
+
+            // Add Checkbox Prices
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    singleItemTotal += parseInt(cb.value);
+                }
+            });
+
+            // Add Size Price
+            let selectedSizePrice = 0;
+            sizeRadios.forEach(radio => {
+                if (radio.checked) {
+                    selectedSizePrice = parseInt(radio.value);
+                }
+            });
+            singleItemTotal += selectedSizePrice;
+
+            // Multiply by Quantity
+            let finalTotal = singleItemTotal * quantity;
+
+            // Update ONLY the total pill next to the quantity picker
+            actionPriceDisplay.innerHTML = `PKR ${finalTotal.toLocaleString()}`;
+        }
+
+        // Listen for changes
+        checkboxes.forEach(cb => cb.addEventListener('change', calculateTotal));
+        sizeRadios.forEach(radio => radio.addEventListener('change', calculateTotal));
+
+        // Initialize
+        calculateTotal();
+
+        // --- ADD TO CART ---
+        function addToCart() {
+            const btn = document.querySelector('.btn-add-cart');
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = '';
+            }, 150);
+            
+            alert(`Added ${quantity} item(s) to cart!`);
+        }
+    </script>
+</body>
+</html>

@@ -769,6 +769,214 @@
                 height: 240px;
             }
         }
+     /* ========================================
+   FIGMA IMAGE UPLOADER — WORKS IN MAIN + GALLERY
+   96px box = 44px input + 8px gap + 44px button
+   ======================================== */
+.modal .toso-image-uploader,
+.modal .toso-gallery-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+}
+
+.modal .toso-gallery-row {
+    margin-bottom: 10px;
+    background: #faf9fc;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #e8e5f0;
+}
+
+/* Square dropzone / live preview: exact 96x96 everywhere */
+.modal .toso-dropzone {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    min-width: 96px;
+    min-height: 96px;
+    max-width: 96px;
+    max-height: 96px;
+    border: 2px dashed #6737C7;
+    border-radius: 10px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    padding: 0;
+}
+.modal .toso-dropzone:hover,
+.modal .toso-dropzone.dragover {
+    background: #f6f2ff;
+    border-color: #4f46e5;
+}
+.modal .toso-dropzone.dragover {
+    box-shadow: 0 0 0 3px rgba(103, 55, 199, 0.15);
+}
+
+.modal .toso-dropzone-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+}
+
+.modal .toso-dropzone-icon {
+    color: #4f46e5;
+    margin-bottom: 4px;
+    line-height: 1;
+}
+.modal .toso-dropzone-icon {
+    color: #4f46e5;
+    margin-bottom: 6px;
+    line-height: 1;
+}
+.modal .toso-dropzone-icon svg {
+    width: 42px;
+    height: 42px;
+    display: block;
+}
+
+.modal .toso-dropzone-text {
+    font-weight: 600;
+    color: #4f46e5;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.modal .toso-dropzone-preview {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal .toso-dropzone.has-image {
+    border-style: solid;
+    border-color: #e2def5;
+    background: #fff;
+}
+.modal .toso-dropzone.has-image .toso-dropzone-empty {
+    display: none;
+}
+.modal .toso-dropzone.has-image .toso-dropzone-preview {
+    display: block;
+}
+
+/* Right column: exact 44 + 8 + 44 = 96px */
+.modal .toso-upload-controls {
+    flex: 1;
+    min-width: 0;
+    height: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+/* URL input — beats .modal input */
+.modal .toso-url-input {
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    padding: 0 12px;
+    margin: 0;
+    border: 1.5px solid #bdbdbd;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    background: #fff;
+    color: var(--dark-text);
+    outline: none;
+    transition: border-color 0.2s ease;
+    display: block;
+}
+.modal .toso-url-input:focus {
+    border-color: var(--vibrant-purple);
+    box-shadow: 0 0 0 3px rgba(103, 55, 199, 0.1);
+}
+
+/* Upload button — #5864B4 + white text, beats .modal label */
+.modal .toso-upload-btn {
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    padding: 0 12px;
+    margin: 0;
+    background: #4e4e4e;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    font-family: var(--font-body);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(88, 100, 180, 0.28);
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+}
+.modal .toso-upload-btn:hover {
+    background: #4a56a4;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(88, 100, 180, 0.38);
+}
+.modal .toso-upload-btn i,
+.modal .toso-upload-btn svg {
+    color: #ffffff;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+/* Gallery trash button alignment */
+.modal .toso-gallery-row > button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* ========================================
+   SHORTEN UPLOAD BUTTON TEXT ON SMALL SCREENS
+   ======================================== */
+@media (max-width: 600px) {
+    .modal .toso-upload-btn span {
+        font-size: 0;
+    }
+    .modal .toso-upload-btn span::after {
+        content: "Choose image";
+        font-size: 0.82rem;
+    }
+}
+@media (max-width: 490px){
+    .modal .toso-upload-btn span::after {
+        content: "Upload";
+        font-size: 0.8rem;
+    }
+}
     </style>
 </head>
 <body>
@@ -813,12 +1021,385 @@
     </div>
 
     <div id="dashboardNotifications"></div>
-     <script src="https://toso-production-f1db.up.railway.app/socket.io/socket.io.js"></script>
+     <script src="https://toso.onrender.com/socket.io/socket.io.js"></script>
 
     <script>
         (function() {
-        const API_BASE = 'https://toso-production-f1db.up.railway.app/api';
+        const API_BASE = 'https://toso.onrender.com/api';
 
+                // ========================================
+        // IMAGE UPLOAD & GALLERY BUILDER
+        // ========================================
+        
+        // 1. Helper to resize and compress uploaded images
+        function processImageFile(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        const MAX_SIZE = 800; // Max width/height
+
+                        if (width > height && width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        } else if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        // Compress to JPEG at 75% quality
+                        resolve(canvas.toDataURL('image/jpeg', 0.75));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // 2. Function to handle Main Image uploads
+        async function uploadMainImage(inputId, e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const base64 = await processImageFile(file);
+            
+            document.getElementById(inputId).value = base64;
+            
+            const preview = document.getElementById(inputId + 'Preview');
+            if (preview) {
+                preview.src = base64;
+                preview.style.display = 'block';
+            }
+        }
+
+        // 3. Dynamic Gallery Builder
+                // 3. Dynamic Gallery Builder
+        const TosoGallery = {
+            state: [],
+            containerId: '',
+
+            init(containerId, existing = []) {
+                this.containerId = containerId;
+                this.state = [...existing];
+                this.render();
+            },
+
+            render() {
+                const container = document.getElementById(this.containerId);
+                let html = '';
+
+                this.state.forEach((img, i) => {
+                    const hasImg = !!img;
+                    html += `
+                        <div class="toso-gallery-row">
+                            <div
+                                class="toso-dropzone ${hasImg ? 'has-image' : ''}"
+                                id="gallery-dz-${i}"
+                                onclick="TosoGallery.openFile(${i})"
+                                ondragover="event.preventDefault(); this.classList.add('dragover')"
+                                ondragleave="this.classList.remove('dragover')"
+                                ondrop="TosoGallery.drop(${i}, event)"
+                            >
+                                <div class="toso-dropzone-empty">
+                                    <div class="toso-dropzone-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M16 16l-4-4-4 4"/>
+                                            <path d="M12 12v9"/>
+                                            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                                        </svg>
+                                    </div>
+                                    <div class="toso-dropzone-text">Drop files</div>
+                                </div>
+                                <img
+                                    id="gallery-preview-${i}"
+                                    class="toso-dropzone-preview"
+                                    src="${img || ''}"
+                                    style="display:${hasImg ? 'block' : 'none'};"
+                                    onerror="this.style.display='none'; this.parentElement.classList.remove('has-image');"
+                                >
+                            </div>
+
+                            <div class="toso-upload-controls">
+                                <input
+                                    type="url"
+                                    class="toso-url-input"
+                                    value="${img.startsWith('data:') ? 'Uploaded Image (Base64)' : img}"
+                                    oninput="TosoGallery.updateUrl(${i}, this.value)"
+                                    placeholder="Image url"
+                                    ${img.startsWith('data:') ? 'disabled' : ''}
+                                >
+                                <label class="toso-upload-btn">
+                                    <i class="fa-solid fa-file-arrow-up"></i>
+                                    <span>Choose image from device</span>
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        id="gallery-file-${i}"
+                                        style="display:none;"
+                                        onchange="TosoGallery.upload(${i}, event)"
+                                    >
+                                </label>
+                            </div>
+
+                            <button
+                                type="button"
+                                onclick="TosoGallery.remove(${i})"
+                                style="background:#ffe8e8; color:#c62828; border:1px solid #ffd6d6; padding:0 12px; border-radius:10px; cursor:pointer; flex-shrink:0;"
+                                title="Remove image"
+                            >
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <button
+                        type="button"
+                        onclick="TosoGallery.add()"
+                        style="background:#f0edf5; color:#6737C7; border:2px dashed #6737C7; padding:10px; border-radius:12px; width:100%; cursor:pointer; margin-top:4px; font-weight:bold;"
+                    >
+                        + Add Gallery Image
+                    </button>
+                `;
+
+                container.innerHTML = html;
+            },
+
+            add() {
+                this.state.push('');
+                this.render();
+            },
+
+            updateUrl(i, val) {
+                this.state[i] = val;
+
+                const preview = document.getElementById(`gallery-preview-${i}`);
+                const dz = document.getElementById(`gallery-dz-${i}`);
+                if (!preview || !dz) return;
+
+                const url = (val || '').trim();
+                if (url) {
+                    preview.src = url;
+                    preview.style.display = 'block';
+                    dz.classList.add('has-image');
+                } else {
+                    preview.src = '';
+                    preview.style.display = 'none';
+                    dz.classList.remove('has-image');
+                }
+            },
+
+            openFile(i) {
+                const el = document.getElementById(`gallery-file-${i}`);
+                if (el) el.click();
+            },
+
+            async upload(i, e) {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const base64 = await processImageFile(file);
+                this.state[i] = base64;
+                this.render();
+                e.target.value = '';
+            },
+
+            async drop(i, event) {
+                event.preventDefault();
+
+                const dz = document.getElementById(`gallery-dz-${i}`);
+                if (dz) dz.classList.remove('dragover');
+
+                const file =
+                    event.dataTransfer &&
+                    event.dataTransfer.files &&
+                    event.dataTransfer.files[0];
+
+                if (!file) return;
+                if (!file.type.startsWith('image/')) {
+                    alert('Please drop an image file.');
+                    return;
+                }
+
+                const base64 = await processImageFile(file);
+                this.state[i] = base64;
+                this.render();
+            },
+
+            remove(i) {
+                this.state.splice(i, 1);
+                this.render();
+            },
+
+            getData() {
+                return this.state.filter(url => url && url.trim() !== '');
+            }
+        };
+
+
+                // Add these to expose them to the global scope so inline HTML buttons can see them
+        window.uploadMainImage = uploadMainImage;
+        window.TosoGallery = TosoGallery;
+
+                // ========================================
+        // TOSO OPTIONS BUILDER (reusable)
+        // ========================================
+        const TosoOptions = {
+            state: {},
+
+            init(containerId, existing = []) {
+                this.state[containerId] = JSON.parse(JSON.stringify(existing || []));
+                this.render(containerId);
+            },
+
+            _esc(s) {
+                return String(s == null ? "" : s)
+                    .replace(/&/g, "&amp;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/</g, "&lt;");
+            },
+
+            render(containerId) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                const groups = this.state[containerId] || [];
+                let html = "";
+
+                groups.forEach((g, gi) => {
+                    const itemsHtml = g.items.map((it, ii) => `
+                        <div style="display:flex;gap:6px;margin-bottom:6px;">
+                            <input type="text" placeholder="Option name (e.g. Double Patty)"
+                                value="${this._esc(it.name)}"
+                                oninput="TosoOptions.updateItem('${containerId}', ${gi}, ${ii}, 'name', this.value)"
+                                style="flex:1;padding:6px 10px;border:2px solid #e8e5f0;border-radius:8px;font-size:0.82rem;">
+                            <input type="number" placeholder="+PKR" min="0"
+                                value="${Number(it.price) || 0}"
+                                oninput="TosoOptions.updateItem('${containerId}', ${gi}, ${ii}, 'price', this.value)"
+                                style="width:90px;padding:6px 10px;border:2px solid #e8e5f0;border-radius:8px;font-size:0.82rem;">
+                            <button type="button" onclick="TosoOptions.removeItem('${containerId}', ${gi}, ${ii})"
+                                style="background:#ffe8e8;color:#c62828;border:1px solid #ffd6d6;padding:6px 10px;border-radius:8px;font-size:0.82rem;cursor:pointer;">
+                                ×
+                            </button>
+                        </div>
+                    `).join("");
+
+                    html += `
+                        <div style="border:2px solid #e8e5f0;border-radius:12px;padding:14px;margin-bottom:12px;background:#faf9fc;">
+                            <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+                                <input type="text" placeholder="Group label (e.g. Size, Patty Count)"
+                                    value="${this._esc(g.label)}"
+                                    oninput="TosoOptions.updateGroup('${containerId}', ${gi}, 'label', this.value)"
+                                    style="flex:1;min-width:120px;padding:8px 12px;border:2px solid #e8e5f0;border-radius:8px;font-size:0.85rem;">
+                                <select onchange="TosoOptions.updateGroup('${containerId}', ${gi}, 'type', this.value)"
+                                    style="padding:8px;border:2px solid #e8e5f0;border-radius:8px;font-size:0.82rem;">
+                                    <option value="single" ${g.type === "single" ? "selected" : ""}>Single choice</option>
+                                    <option value="multi" ${g.type === "multi" ? "selected" : ""}>Multi choice</option>
+                                </select>
+                                ${g.type === "single" ? `
+                                    <label style="display:flex;align-items:center;gap:6px;font-size:0.8rem;white-space:nowrap;">
+                                        <input type="checkbox" ${g.required ? "checked" : ""}
+                                            onchange="TosoOptions.updateGroup('${containerId}', ${gi}, 'required', this.checked)">
+                                        Required
+                                    </label>
+                                ` : ""}
+                                <button type="button" onclick="TosoOptions.removeGroup('${containerId}', ${gi})"
+                                    style="background:#ffe8e8;color:#c62828;border:1px solid #ffd6d6;padding:8px 10px;border-radius:8px;font-size:0.82rem;cursor:pointer;">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                            <div>${itemsHtml}</div>
+                            <button type="button" onclick="TosoOptions.addItem('${containerId}', ${gi})"
+                                style="background:#f0edf5;color:#6737C7;border:2px dashed #6737C7;padding:6px 14px;border-radius:8px;font-size:0.78rem;cursor:pointer;margin-top:4px;width:100%;">
+                                + Add Option
+                            </button>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <button type="button" onclick="TosoOptions.addGroup('${containerId}')"
+                        style="background:#f0edf5;color:#6737C7;border:2px dashed #6737C7;padding:10px 18px;border-radius:10px;font-size:0.85rem;cursor:pointer;width:100%;margin-top:4px;">
+                        + Add Customization Group
+                    </button>
+                `;
+
+                container.innerHTML = html;
+            },
+
+            addGroup(containerId) {
+                if (!this.state[containerId]) this.state[containerId] = [];
+                this.state[containerId].push({
+                    id: "grp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    label: "",
+                    type: "single",
+                    required: false,
+                    items: [{ name: "", price: 0 }]
+                });
+                this.render(containerId);
+            },
+
+            removeGroup(containerId, gi) {
+                this.state[containerId].splice(gi, 1);
+                this.render(containerId);
+            },
+
+            updateGroup(containerId, gi, field, value) {
+                const g = this.state[containerId][gi];
+                if (!g) return;
+                if (field === "type") {
+                    g.type = value === "multi" ? "multi" : "single";
+                    if (g.type === "multi") g.required = false;
+                    this.render(containerId);
+                } else if (field === "required") {
+                    g.required = !!value;
+                } else {
+                    g[field] = value;
+                }
+            },
+
+            addItem(containerId, gi) {
+                this.state[containerId][gi].items.push({ name: "", price: 0 });
+                this.render(containerId);
+            },
+
+            removeItem(containerId, gi, ii) {
+                this.state[containerId][gi].items.splice(ii, 1);
+                this.render(containerId);
+            },
+
+            updateItem(containerId, gi, ii, field, value) {
+                const g = this.state[containerId][gi];
+                if (!g || !g.items[ii]) return;
+                if (field === "price") value = Number(value) || 0;
+                g.items[ii][field] = value;
+            },
+
+            getData(containerId) {
+                return (this.state[containerId] || [])
+                    .filter(g => g.label && g.label.trim() && Array.isArray(g.items) && g.items.length > 0)
+                    .map(g => ({
+                        id: g.id || "grp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                        label: g.label.trim(),
+                        type: g.type === "multi" ? "multi" : "single",
+                        required: g.type === "single" && g.required === true,
+                        items: g.items
+                            .filter(it => it.name && it.name.trim())
+                            .map(it => ({ name: it.name.trim(), price: Number(it.price) || 0 }))
+                    }))
+                    .filter(g => g.items.length > 0);
+            }
+        };
+
+                window.TosoOptions = TosoOptions;
 
             async function protectAdminDashboard() {
 
@@ -1406,11 +1987,13 @@ function normalizeOrder(order) {
         longitude:
             order.address?.longitude ?? null,
 
-        items:
+                items:
     Array.isArray(order.items)
         ? order.items.map(item => ({
             name: item.name,
-            quantity: item.quantity
+            quantity: item.quantity,
+            image: item.image || "",
+            selectedOptions: Array.isArray(item.selectedOptions) ? item.selectedOptions : []
         }))
         : [],
 
@@ -1471,15 +2054,18 @@ async function loadMenu() {
             );
         }
 
-        menuCache = (result.data || []).map(item => ({
+                menuCache = (result.data || []).map(item => ({
             id: item._id,
             name: item.name,
             category: item.category,
             price: item.price,
             description: item.description || "",
             image: item.image || "",
+            pageDescription: item.pageDescription || "",
+            gallery: Array.isArray(item.gallery) ? item.gallery : [],
             available:
                 item.available !== false,
+            options: Array.isArray(item.options) ? item.options : [],
             createdAt: item.createdAt,
             updatedAt: item.updatedAt,
             raw: item
@@ -1533,14 +2119,17 @@ async function loadChefsSpecial() {
             );
         }
 
-        chefsSpecialCache = (result.data || []).map(item => ({
+                chefsSpecialCache = (result.data || []).map(item => ({
             id: item._id,
             name: item.name,
             category: item.category,
             price: item.price,
             description: item.description || "",
             image: item.image || "",
+            pageDescription: item.pageDescription || "",
+            gallery: Array.isArray(item.gallery) ? item.gallery : [],
             available: item.available !== false,
+            options: Array.isArray(item.options) ? item.options : [],
             createdAt: item.createdAt,
             updatedAt: item.updatedAt,
             raw: item
@@ -1737,16 +2326,22 @@ if (filterType === 'completed') {
                                 ? `<a href="https://www.google.com/maps?q=${o.latitude},${o.longitude}" target="_blank" class="map-link" title="Open location"><i class="fa-solid fa-map-location-dot"></i></a>`
                                 : '—'}
                             </td>
-<<<<<<< HEAD
                             <td class="notes-cell">${o.notes || '—'}</td>
-                            <td>
-=======
-<td>
->>>>>>> 934ca2a0d8bee4b73e11fdb1b64c2de021925fc1
-    ${o.items
-        .map(item => `${item.name} x${item.quantity}`)
-        .join(', ')
-    }
+                                                       <td style="min-width:240px;max-width:360px;">
+    ${o.items.map(item => {
+        const img = item.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=40&h=40&fit=crop';
+        const optsText = (item.selectedOptions || [])
+            .map(sel => (sel.selection || []).map(s => s.name).join(' + '))
+            .filter(Boolean)
+            .join(' · ');
+        return `<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;">
+            <img src="${img}" alt="${item.name}" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;border:1px solid #f0edf5;">
+            <div>
+                <div style="font-weight:700;font-size:0.82rem;">${item.name} ×${item.quantity}</div>
+                ${optsText ? `<div style="font-size:0.7rem;color:#888;margin-top:2px;">${optsText}</div>` : ''}
+            </div>
+        </div>`;
+    }).join('')}
 </td>
                             <td>PKR ${o.total}</td>
                             <td>${o.date}</td>
@@ -2072,7 +2667,59 @@ window.openAddRider = function() {
         <form id="riderForm">
             <div class="form-group"><label>Name *</label><input type="text" id="riderName" maxlength="100" required></div>
             <div class="form-group"><label>Password *</label><input type="text" id="riderPassword" maxlength="100" required></div>
-            <div class="form-group"><label>Image URL</label><input type="url" id="riderImage" placeholder="https://..."></div>
+            
+                        <div class="form-group">
+                <label>Image</label>
+                <div class="toso-image-uploader">
+                    <div
+                        class="toso-dropzone"
+                        id="riderImageDropzone"
+                        onclick="window._tosoTriggerFile('riderImageFile')"
+                        ondragover="event.preventDefault(); this.classList.add('dragover')"
+                        ondragleave="this.classList.remove('dragover')"
+                        ondrop="window._tosoHandleDrop(event, 'riderImage')"
+                    >
+                        <div class="toso-dropzone-empty">
+                            <div class="toso-dropzone-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 16l-4-4-4 4"/>
+                                    <path d="M12 12v9"/>
+                                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                                </svg>
+                            </div>
+                            <div class="toso-dropzone-text">Drop files</div>
+                        </div>
+                        <img
+                            id="riderImagePreview"
+                            class="toso-dropzone-preview"
+                            src=""
+                            alt="Preview"
+                            onerror="window._tosoPreviewError(this)"
+                        >
+                    </div>
+                    <div class="toso-upload-controls">
+                        <input
+                            type="url"
+                            id="riderImage"
+                            class="toso-url-input"
+                            placeholder="Image url"
+                            oninput="window._tosoSyncImageFromUrl('riderImage')"
+                        >
+                        <label class="toso-upload-btn">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span>Choose image from device</span>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                id="riderImageFile"
+                                style="display:none;"
+                                onchange="uploadMainImage('riderImage', event)"
+                            >
+                        </label>
+                    </div>
+                </div>
+            </div>
+
             <div class="form-group">
                 <label style="display:flex;align-items:center;gap:8px;">
                     <input type="checkbox" id="riderAvailable" checked> Available
@@ -2085,53 +2732,108 @@ window.openAddRider = function() {
         </form>
     `;
     document.getElementById('modalOverlay').classList.add('open');
-   document.getElementById('riderForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
+    
+    document.getElementById('riderForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const name = document.getElementById('riderName').value.trim();
+        const password = document.getElementById('riderPassword').value.trim();
+        const image = document.getElementById('riderImage').value.trim();
+        const available = document.getElementById('riderAvailable').checked;
 
-    const name = document.getElementById('riderName').value.trim();
-    const password = document.getElementById('riderPassword').value.trim();
-    const image = document.getElementById('riderImage').value.trim() || '';
-    const available = document.getElementById('riderAvailable').checked;
+        if (!name || !password) return alert('Name and password are required.');
 
-    if (!name || !password) return alert('Name and password are required.');
+        const submitButton = document.getElementById('addRiderSubmitBtn');
+        submitButton.disabled = true;
+        submitButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Adding...`;
 
-    const submitButton = document.getElementById('addRiderSubmitBtn');
-    submitButton.disabled = true;
-    submitButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Adding...`;
+        try {
+            const response = await fetch(`${API_BASE}/riders`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, password, image, available })
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) throw new Error(data.message || 'Failed to add rider.');
 
-    try {
-        const response = await fetch(`${API_BASE}/riders`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, password, image, available })
-        });
-        const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.message || 'Failed to add rider.');
-
-        await loadRiders();
-        closeModal();
-        navigateTo('riders');
-    } catch (error) {
-        console.error('❌ Error adding rider:', error);
-        alert(error.message);
-        submitButton.disabled = false;
-        submitButton.innerHTML = 'Add Rider';
-    }
-});
+            await loadRiders();
+            closeModal();
+            navigateTo('riders');
+        } catch (error) {
+            console.error('❌ Error adding rider:', error);
+            alert(error.message);
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Add Rider';
+        }
+    });
 };
 
 window.editRider = function(id) {
     const riders = getRiders();
     const rider = riders.find(r => String(r.id) === String(id));
     if (!rider) return alert('Rider not found.');
+    
     const modal = document.getElementById('modalContent');
     modal.innerHTML = `
         <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
         <h2>Edit Rider</h2>
         <form id="editRiderForm">
             <div class="form-group"><label>Name *</label><input type="text" id="editRiderName" value="${rider.name}" maxlength="100" required></div>
-            <div class="form-group"><label>Password *</label><input type="text" id="editRiderPassword" value="${rider.password}" maxlength="100" required></div>
-            <div class="form-group"><label>Image URL</label><input type="url" id="editRiderImage" value="${rider.image}"></div>
+            <div class="form-group"><label>Password *</label><input type="text" id="editRiderPassword" value="${rider.password || ''}" maxlength="100" placeholder="Leave blank to keep current password"></div>
+            
+                        <div class="form-group">
+                <label>Image</label>
+                <div class="toso-image-uploader">
+                    <div
+                        class="toso-dropzone ${rider.image ? 'has-image' : ''}"
+                        id="editRiderImageDropzone"
+                        onclick="window._tosoTriggerFile('editRiderImageFile')"
+                        ondragover="event.preventDefault(); this.classList.add('dragover')"
+                        ondragleave="this.classList.remove('dragover')"
+                        ondrop="window._tosoHandleDrop(event, 'editRiderImage')"
+                    >
+                        <div class="toso-dropzone-empty">
+                            <div class="toso-dropzone-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 16l-4-4-4 4"/>
+                                    <path d="M12 12v9"/>
+                                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                                </svg>
+                            </div>
+                            <div class="toso-dropzone-text">Drop files</div>
+                        </div>
+                        <img
+                            id="editRiderImagePreview"
+                            class="toso-dropzone-preview"
+                            src="${rider.image || ''}"
+                            alt="Preview"
+                            style="display:${rider.image ? 'block' : 'none'};"
+                            onerror="window._tosoPreviewError(this)"
+                        >
+                    </div>
+                    <div class="toso-upload-controls">
+                        <input
+                            type="url"
+                            id="editRiderImage"
+                            class="toso-url-input"
+                            value="${rider.image || ''}"
+                            placeholder="Image url"
+                            oninput="window._tosoSyncImageFromUrl('editRiderImage')"
+                        >
+                        <label class="toso-upload-btn">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span>Choose image from device</span>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                id="editRiderImageFile"
+                                style="display:none;"
+                                onchange="uploadMainImage('editRiderImage', event)"
+                            >
+                        </label>
+                    </div>
+                </div>
+            </div>
+
             <div class="form-group">
                 <label style="display:flex;align-items:center;gap:8px;">
                     <input type="checkbox" id="editRiderAvailable" ${rider.available !== false ? 'checked' : ''}> Available
@@ -2144,39 +2846,43 @@ window.editRider = function(id) {
         </form>
     `;
     document.getElementById('modalOverlay').classList.add('open');
-document.getElementById('editRiderForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
+    
+    document.getElementById('editRiderForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const name = document.getElementById('editRiderName').value.trim();
+        const password = document.getElementById('editRiderPassword').value.trim();
+        const image = document.getElementById('editRiderImage').value.trim();
+        const available = document.getElementById('editRiderAvailable').checked;
 
-    const name = document.getElementById('editRiderName').value.trim();
-    const password = document.getElementById('editRiderPassword').value.trim();
-    const image = document.getElementById('editRiderImage').value.trim();
-    const available = document.getElementById('editRiderAvailable').checked;
+        if (!name) return alert('Name is required.');
 
-    if (!name || !password) return alert('Name and password are required.');
+        const submitButton = document.getElementById('editRiderSubmitBtn');
+        submitButton.disabled = true;
+        submitButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
 
-    const submitButton = document.getElementById('editRiderSubmitBtn');
-    submitButton.disabled = true;
-    submitButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+        // Only send password if it was typed
+        const payload = { name, image, available };
+        if (password) payload.password = password;
 
-    try {
-        const response = await fetch(`${API_BASE}/riders/${encodeURIComponent(rider.id)}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, password, image, available })
-        });
-        const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.message || 'Failed to update rider.');
+        try {
+            const response = await fetch(`${API_BASE}/riders/${encodeURIComponent(rider.id)}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) throw new Error(data.message || 'Failed to update rider.');
 
-        await loadRiders();
-        closeModal();
-        navigateTo('riders');
-    } catch (error) {
-        console.error('❌ Error updating rider:', error);
-        alert(error.message);
-        submitButton.disabled = false;
-        submitButton.innerHTML = 'Save Changes';
-    }
-});
+            await loadRiders();
+            closeModal();
+            navigateTo('riders');
+        } catch (error) {
+            console.error('❌ Error updating rider:', error);
+            alert(error.message);
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Save Changes';
+        }
+    });
 };
 
 window.deleteRider = async function(id) {
@@ -2195,10 +2901,33 @@ window.deleteRider = async function(id) {
 
 
 
-            window.viewOrder = function(orderId) {
+                       window.viewOrder = function(orderId) {
                 const orders = getOrders();
                 const order = orders.find(o => o.id === orderId);
                 if (!order) return;
+
+                const itemsHtml = (order.items || []).map(item => {
+                    const img = item.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=80&h=80&fit=crop';
+                    const optsHtml = (item.selectedOptions || [])
+                        .filter(sel => Array.isArray(sel.selection) && sel.selection.length > 0)
+                        .map(sel => `
+                            <div style="font-size:0.8rem;color:#555;margin-top:2px;">
+                                <strong style="color:#6737C7;">${sel.groupLabel}:</strong>
+                                ${sel.selection.map(s => s.price > 0 ? `${s.name} (+${s.price})` : s.name).join(', ')}
+                            </div>
+                        `).join('');
+
+                    return `
+                        <div style="display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid #f0edf5;border-radius:12px;margin-bottom:8px;">
+                            <img src="${img}" alt="${item.name}" style="width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0;">
+                            <div style="flex:1;">
+                                <div style="font-weight:700;color:#28134F;font-size:0.95rem;">${item.name} ×${item.quantity}</div>
+                                ${optsHtml || '<div style="font-size:0.78rem;color:#aaa;">No customizations</div>'}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
                 const modal = document.getElementById('modalContent');
                 modal.innerHTML = `
                   <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
@@ -2209,7 +2938,8 @@ window.deleteRider = async function(id) {
                   <p><strong>Order Type:</strong> ${order.orderType || 'N/A'}</p>
                   <p><strong>Delivery Address:</strong> ${order.deliveryAddress || 'N/A'}</p>
                   ${order.latitude && order.longitude ? `<p><strong>Map:</strong> <a href="https://www.google.com/maps?q=${order.latitude},${order.longitude}" target="_blank">Open in Google Maps</a></p>` : ''}
-                  <p><strong>Items:</strong> ${order.items.map(item => `${item.name} x${item.quantity}`).join(', ')}</p>
+                  <p style="margin-top:16px;"><strong>Items:</strong></p>
+                  <div>${itemsHtml}</div>
                   <p><strong>Notes:</strong> ${order.notes || 'N/A'}</p>
                   <p><strong>Total:</strong> PKR ${order.total}</p>
                   <p><strong>Date:</strong> ${order.date}</p>
@@ -2558,7 +3288,12 @@ completedOrders.forEach(o => {
                         ${menu.map(item => `
                           <tr>
                             <td><img src="${item.image}" alt="${item.name}" style="width:50px;height:40px;object-fit:cover;border-radius:8px;"></td>
-                            <td>${item.name}</td>
+                                                        <td>
+                                ${item.name}
+                                ${Array.isArray(item.options) && item.options.length > 0
+                                    ? `<span style="display:inline-block;font-size:0.7rem;background:#f0edf5;color:#6737C7;padding:2px 8px;border-radius:20px;margin-left:6px;font-weight:700;">⚙ ${item.options.length}</span>`
+                                    : ""}
+                            </td>
                             <td><span style="text-transform:capitalize;">${item.category}</span></td>
                             <td>PKR ${item.price}</td>
                             <td>
@@ -2649,8 +3384,11 @@ completedOrders.forEach(o => {
                                     >
                                 </td>
 
-                                <td>
+                                                                <td>
                                     ${item.name}
+                                    ${Array.isArray(item.options) && item.options.length > 0
+                                        ? `<span style="display:inline-block;font-size:0.7rem;background:#f0edf5;color:#6737C7;padding:2px 8px;border-radius:20px;margin-left:6px;font-weight:700;">⚙ ${item.options.length}</span>`
+                                        : ""}
                                 </td>
 
                                 <td>
@@ -2743,41 +3481,19 @@ window.openAddChefsSpecial = function() {
     const modal = document.getElementById("modalContent");
 
     modal.innerHTML = `
-
-        <button
-            class="close-modal"
-            onclick="closeModal()"
-        >
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
+        <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
         <h2>Add Chef's Special</h2>
 
         <form id="chefsSpecialForm">
 
             <div class="form-group">
-
                 <label>Name *</label>
-
-                <input
-                    type="text"
-                    id="specialName"
-                    maxlength="100"
-                    required
-                >
-
+                <input type="text" id="specialName" maxlength="100" required>
             </div>
 
-
             <div class="form-group">
-
                 <label>Category *</label>
-
-                <select
-                    id="specialCategory"
-                    required
-                >
-
+                <select id="specialCategory" required>
                     <option value="starters">Starters</option>
                     <option value="main-course">Main Course</option>
                     <option value="burgers">Burgers</option>
@@ -2785,268 +3501,154 @@ window.openAddChefsSpecial = function() {
                     <option value="pasta">Pasta</option>
                     <option value="desserts">Desserts</option>
                     <option value="drinks">Drinks</option>
-
                 </select>
-
             </div>
 
-
             <div class="form-group">
-
                 <label>Price (PKR) *</label>
-
-                <input
-                    type="number"
-                    id="specialPrice"
-                    min="1"
-                    step="1"
-                    required
-                >
-
+                <input type="number" id="specialPrice" min="1" step="1" required>
             </div>
 
-
             <div class="form-group">
-
-                <label>Description</label>
-
-                <textarea
-                    id="specialDescription"
-                    rows="3"
-                    maxlength="500"
-                    placeholder="Describe this Chef's Special..."
-                ></textarea>
-
+                <label>Description (Short)</label>
+                <textarea id="specialDescription" rows="3" maxlength="500" placeholder="Describe this Chef's Special..."></textarea>
             </div>
 
-
             <div class="form-group">
-
-                <label>Image URL</label>
-
-                <input
-                    type="url"
-                    id="specialImage"
-                    placeholder="https://..."
-                >
-
+                <label>Page Description (Popup)</label>
+                <textarea id="specialPageDesc" rows="2" placeholder="Longer description for the popup page..."></textarea>
             </div>
 
-
-            <div class="form-group">
-
-                <label
-                    style="
-                        display:flex;
-                        align-items:center;
-                        gap:8px;
-                        cursor:pointer;
-                    "
-                >
-
-                    <input
-                        type="checkbox"
-                        id="specialAvailable"
-                        checked
+                       <div class="form-group">
+                <label>Image</label>
+                <div class="toso-image-uploader">
+                    <div
+                        class="toso-dropzone"
+                        id="specialImageDropzone"
+                        onclick="window._tosoTriggerFile('specialImageFile')"
+                        ondragover="event.preventDefault(); this.classList.add('dragover')"
+                        ondragleave="this.classList.remove('dragover')"
+                        ondrop="window._tosoHandleDrop(event, 'specialImage')"
                     >
-
-                    Available
-
-                </label>
-
+                        <div class="toso-dropzone-empty">
+                            <div class="toso-dropzone-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 16l-4-4-4 4"/>
+                                    <path d="M12 12v9"/>
+                                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                                </svg>
+                            </div>
+                            <div class="toso-dropzone-text">Drop files</div>
+                        </div>
+                        <img
+                            id="specialImagePreview"
+                            class="toso-dropzone-preview"
+                            src=""
+                            alt="Preview"
+                            onerror="window._tosoPreviewError(this)"
+                        >
+                    </div>
+                    <div class="toso-upload-controls">
+                        <input
+                            type="url"
+                            id="specialImage"
+                            class="toso-url-input"
+                            placeholder="Image url"
+                            oninput="window._tosoSyncImageFromUrl('specialImage')"
+                        >
+                        <label class="toso-upload-btn">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span>Choose image from device</span>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                id="specialImageFile"
+                                style="display:none;"
+                                onchange="uploadMainImage('specialImage', event)"
+                            >
+                        </label>
+                    </div>
+                </div>
             </div>
 
+            <!-- DYNAMIC GALLERY -->
+            <div class="form-group">
+                <label>Gallery Images</label>
+                <div id="special-add-gallery"></div>
+            </div>
+
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                    <input type="checkbox" id="specialAvailable" checked>
+                    Available
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label style="display:block;font-weight:700;color:#28134F;font-size:0.95rem;margin-bottom:10px;">
+                    <i class="fa-solid fa-sliders" style="color:#6737C7;margin-right:6px;"></i>
+                    Customization Options
+                </label>
+                <div id="special-add-options"></div>
+            </div>
 
             <div class="modal-actions">
-
-                <button
-                    type="button"
-                    class="btn btn-outline"
-                    onclick="closeModal()"
-                >
-                    Cancel
-                </button>
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                    id="addSpecialSubmitBtn"
-                >
-                    Add Special
-                </button>
-
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="addSpecialSubmitBtn">Add Special</button>
             </div>
 
         </form>
     `;
 
-    document
-        .getElementById("modalOverlay")
-        .classList.add("open");
+    document.getElementById("modalOverlay").classList.add("open");
+    TosoOptions.init('special-add-options', []);
+    TosoGallery.init('special-add-gallery', []);
 
+    document.getElementById("chefsSpecialForm").addEventListener("submit", async function(e) {
 
-    // ========================================
-    // FORM SUBMIT
-    // ========================================
+        e.preventDefault();
 
-    document
-        .getElementById("chefsSpecialForm")
-        .addEventListener("submit", async function(e) {
+        const name = document.getElementById("specialName").value.trim();
+        const category = document.getElementById("specialCategory").value;
+        const price = Number(document.getElementById("specialPrice").value);
+        const description = document.getElementById("specialDescription").value.trim();
+        const pageDescription = document.getElementById("specialPageDesc").value.trim();
+        const image = document.getElementById("specialImage").value.trim();
+        const gallery = TosoGallery.getData(); // 👈 Gets gallery data
+        const available = document.getElementById("specialAvailable").checked;
+        const options = TosoOptions.getData('special-add-options');
 
-            e.preventDefault();
+        if (!name) { alert("Chef's Special name is required."); return; }
+        if (!Number.isFinite(price) || price <= 0) { alert("Please enter a valid price."); return; }
 
+        const submitButton = document.getElementById("addSpecialSubmitBtn");
+        submitButton.disabled = true;
+        submitButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Adding...`;
 
-            const name =
-                document
-                    .getElementById("specialName")
-                    .value
-                    .trim();
+        try {
+            const response = await fetch(`${API_BASE}/chefs-special`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, category, price, description, pageDescription, image, gallery, available, options })
+            });
 
-            const category =
-                document
-                    .getElementById("specialCategory")
-                    .value;
+            const data = await response.json();
 
-            const price =
-                Number(
-                    document
-                        .getElementById("specialPrice")
-                        .value
-                );
-
-            const description =
-                document
-                    .getElementById("specialDescription")
-                    .value
-                    .trim();
-
-            const image =
-                document
-                    .getElementById("specialImage")
-                    .value
-                    .trim();
-
-            const available =
-                document
-                    .getElementById("specialAvailable")
-                    .checked;
-
-
-            // ========================================
-            // VALIDATION
-            // ========================================
-
-            if (!name) {
-                alert("Chef's Special name is required.");
-                return;
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Failed to add Chef's Special.");
             }
 
-            if (!Number.isFinite(price) || price <= 0) {
-                alert("Please enter a valid price.");
-                return;
-            }
+            await loadChefsSpecial();
+            closeModal();
+            navigateTo("chefs-special");
 
-
-            const submitButton =
-                document.getElementById(
-                    "addSpecialSubmitBtn"
-                );
-
-            submitButton.disabled = true;
-
-            submitButton.innerHTML = `
-                <i class="fa-solid fa-spinner fa-spin"></i>
-                Adding...
-            `;
-
-
-            try {
-
-                // ========================================
-                // SEND TO BACKEND
-                // ========================================
-
-                const response = await fetch(
-                    `${API_BASE}/chefs-special`,
-                    {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify({
-                            name,
-                            category,
-                            price,
-                            description,
-                            image,
-                            available
-                        })
-                    }
-                );
-
-
-                const data = await response.json();
-
-
-                if (!response.ok || !data.success) {
-
-                    throw new Error(
-                        data.message ||
-                        "Failed to add Chef's Special."
-                    );
-
-                }
-
-
-                console.log(
-                    "✅ Chef's Special added:",
-                    data.data
-                );
-
-
-                // ========================================
-                // RELOAD FROM MONGODB
-                // ========================================
-
-                await loadChefsSpecial();
-
-
-                // ========================================
-                // CLOSE MODAL
-                // ========================================
-
-                closeModal();
-
-
-                // ========================================
-                // REFRESH PAGE
-                // ========================================
-
-                navigateTo("chefs-special");
-
-
-            } catch (error) {
-
-                console.error(
-                    "❌ Error adding Chef's Special:",
-                    error
-                );
-
-                alert(
-                    error.message ||
-                    "Failed to add Chef's Special."
-                );
-
-
-                submitButton.disabled = false;
-
-                submitButton.innerHTML =
-                    "Add Special";
-            }
-
-        });
+        } catch (error) {
+            console.error("❌ Error adding Chef's Special:", error);
+            alert(error.message || "Failed to add Chef's Special.");
+            submitButton.disabled = false;
+            submitButton.innerHTML = "Add Special";
+        }
+    });
 };
 
 
@@ -3057,356 +3659,184 @@ window.openAddChefsSpecial = function() {
 window.editChefsSpecial = function(id) {
 
     const items = getChefsSpecial();
-
-    const item = items.find(
-        i => String(i.id) === String(id)
-    );
+    const item = items.find(i => String(i.id) === String(id));
 
     if (!item) {
-
         alert("Chef's Special item not found.");
-
         return;
     }
 
-
-    const modal =
-        document.getElementById("modalContent");
-
+    const modal = document.getElementById("modalContent");
 
     modal.innerHTML = `
-
-        <button
-            class="close-modal"
-            onclick="closeModal()"
-        >
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-
+        <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
         <h2>Edit Chef's Special</h2>
-
 
         <form id="editChefsSpecialForm">
 
             <div class="form-group">
-
                 <label>Name *</label>
-
-                <input
-                    type="text"
-                    id="editSpecialName"
-                    value="${item.name}"
-                    maxlength="100"
-                    required
-                >
-
+                <input type="text" id="editSpecialName" value="${item.name}" maxlength="100" required>
             </div>
 
-
             <div class="form-group">
-
                 <label>Category *</label>
-
-                <select
-                    id="editSpecialCategory"
-                    required
-                >
-
-                    ${[
-                        "starters",
-                        "main-course",
-                        "burgers",
-                        "pizza",
-                        "pasta",
-                        "desserts",
-                        "drinks"
-                    ].map(category => `
-
-                        <option
-                            value="${category}"
-                            ${category === item.category ? "selected" : ""}
-                        >
-                            ${
-                                category
-                                    .replace("-", " ")
-                                    .replace(/\b\w/g, c => c.toUpperCase())
-                            }
+                <select id="editSpecialCategory" required>
+                    ${["starters","main-course","burgers","pizza","pasta","desserts","drinks"].map(cat => `
+                        <option value="${cat}" ${cat === item.category ? "selected" : ""}>
+                            ${cat.replace("-", " ").replace(/\b\w/g, c => c.toUpperCase())}
                         </option>
-
                     `).join("")}
-
                 </select>
-
             </div>
 
-
             <div class="form-group">
-
                 <label>Price (PKR) *</label>
-
-                <input
-                    type="number"
-                    id="editSpecialPrice"
-                    value="${item.price}"
-                    min="1"
-                    step="1"
-                    required
-                >
-
+                <input type="number" id="editSpecialPrice" value="${item.price}" min="1" step="1" required>
             </div>
 
-
             <div class="form-group">
-
-                <label>Description</label>
-
-                <textarea
-                    id="editSpecialDescription"
-                    rows="3"
-                    maxlength="500"
-                >${item.description || ""}</textarea>
-
+                <label>Description (Short)</label>
+                <textarea id="editSpecialDescription" rows="3" maxlength="500">${item.description || ""}</textarea>
             </div>
 
-
             <div class="form-group">
-
-                <label>Image URL</label>
-
-                <input
-                    type="url"
-                    id="editSpecialImage"
-                    value="${item.image || ""}"
-                    placeholder="https://..."
-                >
-
+                <label>Page Description (Popup)</label>
+                <textarea id="editSpecialPageDesc" rows="2" placeholder="Longer description...">${item.pageDescription || ""}</textarea>
             </div>
 
-
-            <div class="form-group">
-
-                <label
-                    style="
-                        display:flex;
-                        align-items:center;
-                        gap:8px;
-                        cursor:pointer;
-                    "
-                >
-
-                    <input
-                        type="checkbox"
-                        id="editSpecialAvailable"
-                        ${item.available !== false ? "checked" : ""}
+                       <div class="form-group">
+                <label>Image</label>
+                <div class="toso-image-uploader">
+                    <div
+                        class="toso-dropzone ${item.image ? 'has-image' : ''}"
+                        id="editSpecialImageDropzone"
+                        onclick="window._tosoTriggerFile('editSpecialImageFile')"
+                        ondragover="event.preventDefault(); this.classList.add('dragover')"
+                        ondragleave="this.classList.remove('dragover')"
+                        ondrop="window._tosoHandleDrop(event, 'editSpecialImage')"
                     >
-
-                    Available
-
-                </label>
-
+                        <div class="toso-dropzone-empty">
+                            <div class="toso-dropzone-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 16l-4-4-4 4"/>
+                                    <path d="M12 12v9"/>
+                                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                                </svg>
+                            </div>
+                            <div class="toso-dropzone-text">Drop files</div>
+                        </div>
+                        <img
+                            id="editSpecialImagePreview"
+                            class="toso-dropzone-preview"
+                            src="${item.image || ''}"
+                            alt="Preview"
+                            style="display:${item.image ? 'block' : 'none'};"
+                            onerror="window._tosoPreviewError(this)"
+                        >
+                    </div>
+                    <div class="toso-upload-controls">
+                        <input
+                            type="url"
+                            id="editSpecialImage"
+                            class="toso-url-input"
+                            value="${item.image || ''}"
+                            placeholder="Image url"
+                            oninput="window._tosoSyncImageFromUrl('editSpecialImage')"
+                        >
+                        <label class="toso-upload-btn">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span>Choose image from device</span>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                id="editSpecialImageFile"
+                                style="display:none;"
+                                onchange="uploadMainImage('editSpecialImage', event)"
+                            >
+                        </label>
+                    </div>
+                </div>
             </div>
 
+            <!-- DYNAMIC GALLERY -->
+            <div class="form-group">
+                <label>Gallery Images</label>
+                <div id="special-edit-gallery"></div>
+            </div>
+
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                    <input type="checkbox" id="editSpecialAvailable" ${item.available !== false ? "checked" : ""}>
+                    Available
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label style="display:block;font-weight:700;color:#28134F;font-size:0.95rem;margin-bottom:10px;">
+                    <i class="fa-solid fa-sliders" style="color:#6737C7;margin-right:6px;"></i>
+                    Customization Options
+                </label>
+                <div id="special-edit-options"></div>
+            </div>
 
             <div class="modal-actions">
-
-                <button
-                    type="button"
-                    class="btn btn-outline"
-                    onclick="closeModal()"
-                >
-                    Cancel
-                </button>
-
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                    id="editSpecialSubmitBtn"
-                >
-                    Save Changes
-                </button>
-
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="editSpecialSubmitBtn">Save Changes</button>
             </div>
 
         </form>
     `;
 
+    document.getElementById("modalOverlay").classList.add("open");
+    TosoOptions.init('special-edit-options', item.options || []);
+    TosoGallery.init('special-edit-gallery', item.gallery || []);
 
-    document
-        .getElementById("modalOverlay")
-        .classList.add("open");
+    document.getElementById("editChefsSpecialForm").addEventListener("submit", async function(e) {
 
+        e.preventDefault();
 
-    // ========================================
-    // FORM SUBMIT
-    // ========================================
+        const name = document.getElementById("editSpecialName").value.trim();
+        const category = document.getElementById("editSpecialCategory").value;
+        const price = Number(document.getElementById("editSpecialPrice").value);
+        const description = document.getElementById("editSpecialDescription").value.trim();
+        const pageDescription = document.getElementById("editSpecialPageDesc").value.trim();
+        const image = document.getElementById("editSpecialImage").value.trim();
+        const gallery = TosoGallery.getData(); // 👈 Gets gallery data
+        const available = document.getElementById("editSpecialAvailable").checked;
+        const options = TosoOptions.getData('special-edit-options');
 
-    document
-        .getElementById("editChefsSpecialForm")
-        .addEventListener("submit", async function(e) {
+        if (!name) { alert("Chef's Special name is required."); return; }
+        if (!Number.isFinite(price) || price <= 0) { alert("Please enter a valid price."); return; }
 
-            e.preventDefault();
+        const submitButton = document.getElementById("editSpecialSubmitBtn");
+        submitButton.disabled = true;
+        submitButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
 
+        try {
+            const response = await fetch(`${API_BASE}/chefs-special/${encodeURIComponent(item.id)}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, category, price, description, pageDescription, image, gallery, available, options })
+            });
 
-            const name =
-                document
-                    .getElementById("editSpecialName")
-                    .value
-                    .trim();
+            const data = await response.json();
 
-            const category =
-                document
-                    .getElementById("editSpecialCategory")
-                    .value;
-
-            const price =
-                Number(
-                    document
-                        .getElementById("editSpecialPrice")
-                        .value
-                );
-
-            const description =
-                document
-                    .getElementById("editSpecialDescription")
-                    .value
-                    .trim();
-
-            const image =
-                document
-                    .getElementById("editSpecialImage")
-                    .value
-                    .trim();
-
-            const available =
-                document
-                    .getElementById("editSpecialAvailable")
-                    .checked;
-
-
-            // ========================================
-            // VALIDATION
-            // ========================================
-
-            if (!name) {
-
-                alert(
-                    "Chef's Special name is required."
-                );
-
-                return;
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Failed to update Chef's Special.");
             }
 
+            await loadChefsSpecial();
+            closeModal();
+            navigateTo("chefs-special");
 
-            if (!Number.isFinite(price) || price <= 0) {
-
-                alert(
-                    "Please enter a valid price."
-                );
-
-                return;
-            }
-
-
-            const submitButton =
-                document.getElementById(
-                    "editSpecialSubmitBtn"
-                );
-
-
-            submitButton.disabled = true;
-
-            submitButton.innerHTML = `
-                <i class="fa-solid fa-spinner fa-spin"></i>
-                Saving...
-            `;
-
-
-            try {
-
-                // ========================================
-                // UPDATE MONGODB
-                // ========================================
-
-                const response = await fetch(
-
-                    `${API_BASE}/chefs-special/${encodeURIComponent(item.id)}`,
-
-                    {
-                        method: "PATCH",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify({
-
-                            name,
-                            category,
-                            price,
-                            description,
-                            image,
-                            available
-
-                        })
-                    }
-                );
-
-
-                const data =
-                    await response.json();
-
-
-                if (!response.ok || !data.success) {
-
-                    throw new Error(
-                        data.message ||
-                        "Failed to update Chef's Special."
-                    );
-                }
-
-
-                console.log(
-                    "✅ Chef's Special updated:",
-                    data.data
-                );
-
-
-                // ========================================
-                // RELOAD FROM MONGODB
-                // ========================================
-
-                await loadChefsSpecial();
-
-
-                closeModal();
-
-
-                navigateTo("chefs-special");
-
-
-            } catch (error) {
-
-                console.error(
-                    "❌ Error updating Chef's Special:",
-                    error
-                );
-
-
-                alert(
-                    error.message ||
-                    "Failed to update Chef's Special."
-                );
-
-
-                submitButton.disabled = false;
-
-                submitButton.innerHTML =
-                    "Save Changes";
-            }
-
-        });
+        } catch (error) {
+            console.error("❌ Error updating Chef's Special:", error);
+            alert(error.message || "Failed to update Chef's Special.");
+            submitButton.disabled = false;
+            submitButton.innerHTML = "Save Changes";
+        }
+    });
 };
 
 
@@ -3499,7 +3929,7 @@ window.deleteChefsSpecial = async function(id) {
 };
 
 
-           window.openAddMenuItem = function() {
+                      window.openAddMenuItem = function() {
 
     const modal = document.getElementById('modalContent');
 
@@ -3514,17 +3944,11 @@ window.deleteChefsSpecial = async function(id) {
 
             <div class="form-group">
                 <label>Name *</label>
-                <input
-                    type="text"
-                    id="itemName"
-                    required
-                    maxlength="100"
-                >
+                <input type="text" id="itemName" required maxlength="100">
             </div>
 
             <div class="form-group">
                 <label>Category *</label>
-
                 <select id="itemCategory" required>
                     <option value="starters">Starters</option>
                     <option value="main-course">Main Course</option>
@@ -3538,666 +3962,337 @@ window.deleteChefsSpecial = async function(id) {
 
             <div class="form-group">
                 <label>Price (PKR) *</label>
-
-                <input
-                    type="number"
-                    id="itemPrice"
-                    min="1"
-                    step="1"
-                    required
-                >
+                <input type="number" id="itemPrice" min="1" step="1" required>
             </div>
 
             <div class="form-group">
                 <label>Description</label>
-
-                <textarea
-                    id="itemDescription"
-                    rows="3"
-                    maxlength="500"
-                    placeholder="Describe this menu item..."
-                ></textarea>
+                <textarea id="itemDescription" rows="3" maxlength="500" placeholder="Describe this menu item..."></textarea>
             </div>
 
-            <div class="form-group">
-                <label>Image URL</label>
-
-                <input
-                    type="url"
-                    id="itemImage"
-                    placeholder="https://..."
-                >
-            </div>
-
-            <div class="form-group">
-                <label
-                    style="
-                        display:flex;
-                        align-items:center;
-                        gap:8px;
-                        cursor:pointer;
-                    "
-                >
-                    <input
-                        type="checkbox"
-                        id="itemAvailable"
-                        checked
+                                                <div class="form-group">
+                <label>Image</label>
+                <div class="toso-image-uploader">
+                    <div
+                        class="toso-dropzone"
+                        id="itemImageDropzone"
+                        onclick="window._tosoTriggerFile('itemImageFile')"
+                        ondragover="event.preventDefault(); this.classList.add('dragover')"
+                        ondragleave="this.classList.remove('dragover')"
+                        ondrop="window._tosoHandleDrop(event, 'itemImage')"
                     >
+                        <div class="toso-dropzone-empty">
+                            <div class="toso-dropzone-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 16l-4-4-4 4"/>
+                                    <path d="M12 12v9"/>
+                                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                                </svg>
+                            </div>
+                            <div class="toso-dropzone-text">Drop files</div>
+                        </div>
+                        <img
+                            id="itemImagePreview"
+                            class="toso-dropzone-preview"
+                            src=""
+                            alt="Preview"
+                            onerror="window._tosoPreviewError(this)"
+                        >
+                    </div>
+                    <div class="toso-upload-controls">
+                        <input
+                            type="url"
+                            id="itemImage"
+                            class="toso-url-input"
+                            placeholder="Image url"
+                            oninput="window._tosoSyncImageFromUrl('itemImage')"
+                        >
+                        <label class="toso-upload-btn">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span>Choose image from device</span>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                id="itemImageFile"
+                                style="display:none;"
+                                onchange="uploadMainImage('itemImage', event)"
+                            >
+                        </label>
+                    </div>
+                </div>
+            </div>
 
+            <div class="form-group">
+                <label>Page Description (Popup)</label>
+                <textarea id="itemPageDesc" rows="2" placeholder="Longer description for the popup page..."></textarea>
+            </div>
+
+                        <div class="form-group">
+                <label>Gallery Images</label>
+                <div id="menu-add-gallery"></div>
+            </div>
+
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                    <input type="checkbox" id="itemAvailable" checked>
                     Available
                 </label>
             </div>
 
+            <div class="form-group">
+                <label style="display:block;font-weight:700;color:#28134F;font-size:0.95rem;margin-bottom:10px;">
+                    <i class="fa-solid fa-sliders" style="color:#6737C7;margin-right:6px;"></i>
+                    Customization Options
+                </label>
+                <div id="menu-add-options"></div>
+            </div>
+
             <div class="modal-actions">
-
-                <button
-                    type="button"
-                    class="btn btn-outline"
-                    onclick="closeModal()"
-                >
-                    Cancel
-                </button>
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                    id="addMenuSubmitBtn"
-                >
-                    Add Item
-                </button>
-
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="addMenuSubmitBtn">Add Item</button>
             </div>
 
         </form>
     `;
 
-    document
-        .getElementById('modalOverlay')
-        .classList.add('open');
+    document.getElementById('modalOverlay').classList.add('open');
+    TosoOptions.init('menu-add-options', []);
+    TosoGallery.init('menu-add-gallery', []);
 
+    document.getElementById('menuForm').addEventListener('submit', async function(e) {
 
-    // ========================================
-    // FORM SUBMIT
-    // ========================================
+        e.preventDefault();
 
-    document
-        .getElementById('menuForm')
-        .addEventListener('submit', async function(e) {
+        const name = document.getElementById('itemName').value.trim();
+        const category = document.getElementById('itemCategory').value;
+        const price = Number(document.getElementById('itemPrice').value);
+        const description = document.getElementById('itemDescription').value.trim();
+        const image = document.getElementById('itemImage').value.trim();
+        const pageDescription = document.getElementById('itemPageDesc').value.trim();
+        const gallery = TosoGallery.getData();
+        const available = document.getElementById('itemAvailable').checked;
+        const options = TosoOptions.getData('menu-add-options');
 
-            e.preventDefault();
+        if (!name) {
+            alert("Menu item name is required.");
+            return;
+        }
 
+        if (!Number.isFinite(price) || price <= 0) {
+            alert("Please enter a valid price.");
+            return;
+        }
 
-            // ========================================
-            // GET FORM VALUES
-            // ========================================
+        const submitButton = document.getElementById('addMenuSubmitBtn');
+        submitButton.disabled = true;
+        submitButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Adding...`;
 
-            const name =
-                document
-                    .getElementById('itemName')
-                    .value
-                    .trim();
+        try {
+            const response = await fetch(`${API_BASE}/menu`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, category, price, description, pageDescription, image, gallery, available, options })
+            });
 
-            const category =
-                document
-                    .getElementById('itemCategory')
-                    .value;
+            const data = await response.json();
 
-            const price =
-                Number(
-                    document
-                        .getElementById('itemPrice')
-                        .value
-                );
-
-            const description =
-                document
-                    .getElementById('itemDescription')
-                    .value
-                    .trim();
-
-            const image =
-                document
-                    .getElementById('itemImage')
-                    .value
-                    .trim();
-
-            const available =
-                document
-                    .getElementById('itemAvailable')
-                    .checked;
-
-
-            // ========================================
-            // BASIC VALIDATION
-            // ========================================
-
-            if (!name) {
-                alert("Menu item name is required.");
-                return;
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Failed to add menu item.");
             }
 
-            if (!Number.isFinite(price) || price <= 0) {
-                alert("Please enter a valid price.");
-                return;
-            }
+            await loadMenu();
+            closeModal();
+            navigateTo('menu');
 
-
-            // ========================================
-            // DISABLE BUTTON
-            // PREVENT DOUBLE SUBMISSION
-            // ========================================
-
-            const submitButton =
-                document.getElementById(
-                    'addMenuSubmitBtn'
-                );
-
-            submitButton.disabled = true;
-
-            submitButton.innerHTML = `
-                <i class="fa-solid fa-spinner fa-spin"></i>
-                Adding...
-            `;
-
-
-            try {
-
-                // ========================================
-                // SEND TO BACKEND
-                // ========================================
-
-                const response = await fetch(
-                    `${API_BASE}/menu`,
-                    {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify({
-                            name,
-                            category,
-                            price,
-                            description,
-                            image,
-                            available
-                        })
-                    }
-                );
-
-
-                const data = await response.json();
-
-
-                // ========================================
-                // CHECK RESPONSE
-                // ========================================
-
-                if (!response.ok || !data.success) {
-                    throw new Error(
-                        data.message ||
-                        "Failed to add menu item."
-                    );
-                }
-
-
-                console.log(
-                    "✅ Menu item added:",
-                    data.data
-                );
-
-
-                // ========================================
-                // RELOAD MENU FROM MONGODB
-                // ========================================
-
-                await loadMenu();
-
-
-                // ========================================
-                // CLOSE MODAL
-                // ========================================
-
-                closeModal();
-
-
-                // ========================================
-                // RE-RENDER MENU PAGE
-                // ========================================
-
-                navigateTo('menu');
-
-
-            } catch (error) {
-
-                console.error(
-                    "❌ Error adding menu item:",
-                    error
-                );
-
-                alert(
-                    error.message ||
-                    "Failed to add menu item."
-                );
-
-
-                // Re-enable button
-                submitButton.disabled = false;
-
-                submitButton.innerHTML = `
-                    Add Item
-                `;
-            }
-
-        });
+        } catch (error) {
+            console.error("❌ Error adding menu item:", error);
+            alert(error.message || "Failed to add menu item.");
+            submitButton.disabled = false;
+            submitButton.innerHTML = `Add Item`;
+        }
+    });
 };
 
-           window.editMenuItem = function(id) {
+                      window.editMenuItem = function(id) {
 
     const menu = getMenu();
-
-    const item = menu.find(
-        i => String(i.id) === String(id)
-    );
+    const item = menu.find(i => String(i.id) === String(id));
 
     if (!item) {
         alert("Menu item not found.");
         return;
     }
 
-
-    const modal =
-        document.getElementById("modalContent");
-
-
-    // ========================================
-    // EDIT FORM
-    // ========================================
+    const modal = document.getElementById("modalContent");
 
     modal.innerHTML = `
-
-        <button
-            class="close-modal"
-            onclick="closeModal()"
-        >
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-
+        <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
         <h2>Edit Menu Item</h2>
-
 
         <form id="editMenuForm">
 
             <div class="form-group">
-
                 <label>Name *</label>
-
-                <input
-                    type="text"
-                    id="editName"
-                    value="${item.name}"
-                    maxlength="100"
-                    required
-                >
-
+                <input type="text" id="editName" value="${item.name}" maxlength="100" required>
             </div>
 
-
             <div class="form-group">
-
                 <label>Category *</label>
-
-                <select
-                    id="editCategory"
-                    required
-                >
-
-                    ${
-                        [
-                            "starters",
-                            "main-course",
-                            "burgers",
-                            "pizza",
-                            "pasta",
-                            "desserts",
-                            "drinks"
-                        ]
-                        .map(category => `
-                            <option
-                                value="${category}"
-                                ${
-                                    category === item.category
-                                        ? "selected"
-                                        : ""
-                                }
-                            >
-                                ${
-                                    category
-                                        .replace("-", " ")
-                                        .replace(/\b\w/g, c => c.toUpperCase())
-                                }
-                            </option>
-                        `)
-                        .join("")
-                    }
-
+                <select id="editCategory" required>
+                    ${["starters","main-course","burgers","pizza","pasta","desserts","drinks"].map(cat => `
+                        <option value="${cat}" ${cat === item.category ? "selected" : ""}>
+                            ${cat.replace("-", " ").replace(/\b\w/g, c => c.toUpperCase())}
+                        </option>
+                    `).join("")}
                 </select>
-
             </div>
 
-
             <div class="form-group">
-
                 <label>Price (PKR) *</label>
-
-                <input
-                    type="number"
-                    id="editPrice"
-                    value="${item.price}"
-                    min="1"
-                    step="1"
-                    required
-                >
-
+                <input type="number" id="editPrice" value="${item.price}" min="1" step="1" required>
             </div>
 
-
             <div class="form-group">
-
                 <label>Description</label>
-
-                <textarea
-                    id="editDescription"
-                    rows="3"
-                    maxlength="500"
-                    placeholder="Describe this menu item..."
-                >${item.description || ""}</textarea>
-
+                <textarea id="editDescription" rows="3" maxlength="500" placeholder="Describe this menu item...">${item.description || ""}</textarea>
             </div>
 
-
-            <div class="form-group">
-
-                <label>Image URL</label>
-
-                <input
-                    type="url"
-                    id="editImage"
-                    value="${item.image || ""}"
-                    placeholder="https://..."
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label
-                    style="
-                        display:flex;
-                        align-items:center;
-                        gap:8px;
-                        cursor:pointer;
-                    "
-                >
-
-                    <input
-                        type="checkbox"
-                        id="editAvailable"
-                        ${
-                            item.available !== false
-                                ? "checked"
-                                : ""
-                        }
+                                               <div class="form-group">
+                <label>Image</label>
+                <div class="toso-image-uploader">
+                    <div
+                        class="toso-dropzone ${item.image ? 'has-image' : ''}"
+                        id="editImageDropzone"
+                        onclick="window._tosoTriggerFile('editImageFile')"
+                        ondragover="event.preventDefault(); this.classList.add('dragover')"
+                        ondragleave="this.classList.remove('dragover')"
+                        ondrop="window._tosoHandleDrop(event, 'editImage')"
                     >
-
-                    Available
-
-                </label>
-
+                        <div class="toso-dropzone-empty">
+                            <div class="toso-dropzone-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 16l-4-4-4 4"/>
+                                    <path d="M12 12v9"/>
+                                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                                </svg>
+                            </div>
+                            <div class="toso-dropzone-text">Drop files</div>
+                        </div>
+                        <img
+                            id="editImagePreview"
+                            class="toso-dropzone-preview"
+                            src="${item.image || ''}"
+                            alt="Preview"
+                            style="display:${item.image ? 'block' : 'none'};"
+                            onerror="window._tosoPreviewError(this)"
+                        >
+                    </div>
+                    <div class="toso-upload-controls">
+                        <input
+                            type="url"
+                            id="editImage"
+                            class="toso-url-input"
+                            value="${item.image || ''}"
+                            placeholder="Image url"
+                            oninput="window._tosoSyncImageFromUrl('editImage')"
+                        >
+                        <label class="toso-upload-btn">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span>Choose image from device</span>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                id="editImageFile"
+                                style="display:none;"
+                                onchange="uploadMainImage('editImage', event)"
+                            >
+                        </label>
+                    </div>
+                </div>
             </div>
 
+            <div class="form-group">
+                <label>Page Description (Popup)</label>
+                <textarea id="editPageDesc" rows="2" placeholder="Longer description for the popup page...">${item.pageDescription || ""}</textarea>
+            </div>
+
+                        <div class="form-group">
+                <label>Gallery Images</label>
+                <div id="menu-edit-gallery"></div>
+            </div>
+
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                    <input type="checkbox" id="editAvailable" ${item.available !== false ? "checked" : ""}>
+                    Available
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label style="display:block;font-weight:700;color:#28134F;font-size:0.95rem;margin-bottom:10px;">
+                    <i class="fa-solid fa-sliders" style="color:#6737C7;margin-right:6px;"></i>
+                    Customization Options
+                </label>
+                <div id="menu-edit-options"></div>
+            </div>
 
             <div class="modal-actions">
-
-                <button
-                    type="button"
-                    class="btn btn-outline"
-                    onclick="closeModal()"
-                >
-                    Cancel
-                </button>
-
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                    id="editMenuSubmitBtn"
-                >
-                    Save Changes
-                </button>
-
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="editMenuSubmitBtn">Save Changes</button>
             </div>
 
         </form>
     `;
 
+    document.getElementById("modalOverlay").classList.add("open");
+    TosoOptions.init('menu-edit-options', item.options || []);
+    TosoGallery.init('menu-edit-gallery', item.gallery || []);
 
-    document
-        .getElementById("modalOverlay")
-        .classList.add("open");
+    document.getElementById("editMenuForm").addEventListener("submit", async function(e) {
 
+        e.preventDefault();
 
-    // ========================================
-    // FORM SUBMIT
-    // ========================================
+        const name = document.getElementById("editName").value.trim();
+        const category = document.getElementById("editCategory").value;
+        const price = Number(document.getElementById("editPrice").value);
+        const description = document.getElementById("editDescription").value.trim();
+        const image = document.getElementById("editImage").value.trim();
+        const pageDescription = document.getElementById("editPageDesc").value.trim();
+        const gallery = TosoGallery.getData();
+        const available = document.getElementById("editAvailable").checked;
+        const options = TosoOptions.getData('menu-edit-options');
 
-    document
-        .getElementById("editMenuForm")
-        .addEventListener("submit", async function(e) {
+        if (!name) { alert("Menu item name is required."); return; }
+        if (!Number.isFinite(price) || price <= 0) { alert("Please enter a valid price."); return; }
 
-            e.preventDefault();
+        const submitButton = document.getElementById("editMenuSubmitBtn");
+        submitButton.disabled = true;
+        submitButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
 
+        try {
+            const response = await fetch(`${API_BASE}/menu/${encodeURIComponent(item.id)}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, category, price, description, pageDescription, image, gallery, available, options })
+            });
 
-            // ========================================
-            // GET VALUES
-            // ========================================
+            const data = await response.json();
 
-            const name =
-                document
-                    .getElementById("editName")
-                    .value
-                    .trim();
-
-
-            const category =
-                document
-                    .getElementById("editCategory")
-                    .value;
-
-
-            const price =
-                Number(
-                    document
-                        .getElementById("editPrice")
-                        .value
-                );
-
-
-            const description =
-                document
-                    .getElementById("editDescription")
-                    .value
-                    .trim();
-
-
-            const image =
-                document
-                    .getElementById("editImage")
-                    .value
-                    .trim();
-
-
-            const available =
-                document
-                    .getElementById("editAvailable")
-                    .checked;
-
-
-            // ========================================
-            // VALIDATION
-            // ========================================
-
-            if (!name) {
-
-                alert(
-                    "Menu item name is required."
-                );
-
-                return;
-
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Failed to update menu item.");
             }
 
+            await loadMenu();
+            closeModal();
+            navigateTo("menu");
 
-            if (
-                !Number.isFinite(price) ||
-                price <= 0
-            ) {
-
-                alert(
-                    "Please enter a valid price."
-                );
-
-                return;
-
-            }
-
-
-            // ========================================
-            // DISABLE BUTTON
-            // ========================================
-
-            const submitButton =
-                document.getElementById(
-                    "editMenuSubmitBtn"
-                );
-
-
-            submitButton.disabled = true;
-
-
-            submitButton.innerHTML = `
-                <i class="fa-solid fa-spinner fa-spin"></i>
-                Saving...
-            `;
-
-
-            try {
-
-                // ========================================
-                // PATCH MONGODB ITEM
-                // ========================================
-
-                const response = await fetch(
-
-                    `${API_BASE}/menu/${encodeURIComponent(item.id)}`,
-
-                    {
-                        method: "PATCH",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify({
-
-                            name,
-                            category,
-                            price,
-                            description,
-                            image,
-                            available
-
-                        })
-
-                    }
-
-                );
-
-
-                const data =
-                    await response.json();
-
-
-                // ========================================
-                // CHECK RESPONSE
-                // ========================================
-
-                if (
-                    !response.ok ||
-                    !data.success
-                ) {
-
-                    throw new Error(
-                        data.message ||
-                        "Failed to update menu item."
-                    );
-
-                }
-
-
-                console.log(
-                    "✅ Menu item updated:",
-                    data.data
-                );
-
-
-                // ========================================
-                // RELOAD FROM MONGODB
-                // ========================================
-
-                await loadMenu();
-
-
-                // ========================================
-                // CLOSE MODAL
-                // ========================================
-
-                closeModal();
-
-
-                // ========================================
-                // REFRESH MENU PAGE
-                // ========================================
-
-                navigateTo("menu");
-
-
-            } catch (error) {
-
-                console.error(
-                    "❌ Error updating menu item:",
-                    error
-                );
-
-
-                alert(
-                    error.message ||
-                    "Failed to update menu item."
-                );
-
-
-                submitButton.disabled = false;
-
-                submitButton.innerHTML =
-                    "Save Changes";
-
-            }
-
-        });
-
+        } catch (error) {
+            console.error("❌ Error updating menu item:", error);
+            alert(error.message || "Failed to update menu item.");
+            submitButton.disabled = false;
+            submitButton.innerHTML = "Save Changes";
+        }
+    });
 };
 
 window.deleteMenuItem = async function(id) {
@@ -4534,6 +4629,80 @@ window.viewInquiry = function(inquiryId) {
                     sidebar.classList.remove('open');
                 }
             });
+
+// ========================================
+// FIX: LIVE IMAGE PREVIEW FOR MAIN + RIDER
+// ========================================
+window._tosoPreviewError = function(img) {
+    if (!img) return;
+    img.style.display = 'none';
+    const dz = img.closest('.toso-dropzone');
+    if (dz) dz.classList.remove('has-image');
+};
+
+window._tosoSyncImageFromUrl = function(inputId) {
+    const input = document.getElementById(inputId);
+    const preview = document.getElementById(inputId + 'Preview');
+    const dropzone = document.getElementById(inputId + 'Dropzone');
+
+    if (!input || !preview) return;
+
+    const url = (input.value || '').trim();
+
+    if (url) {
+        preview.src = url;
+        preview.style.display = 'block';
+        if (dropzone) dropzone.classList.add('has-image');
+    } else {
+        preview.src = '';
+        preview.style.display = 'none';
+        if (dropzone) dropzone.classList.remove('has-image');
+    }
+};
+
+window._tosoTriggerFile = function(fileInputId) {
+    const el = document.getElementById(fileInputId);
+    if (el) el.click();
+};
+
+window._tosoHandleDrop = async function(event, inputId) {
+    event.preventDefault();
+
+    const dz = document.getElementById(inputId + 'Dropzone');
+    if (dz) dz.classList.remove('dragover');
+
+    const file =
+        event.dataTransfer &&
+        event.dataTransfer.files &&
+        event.dataTransfer.files[0];
+
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+        alert('Please drop an image file.');
+        return;
+    }
+
+    const base64 = await processImageFile(file);
+
+    const input = document.getElementById(inputId);
+    if (input) input.value = base64;
+
+    window._tosoSyncImageFromUrl(inputId);
+};
+
+window.uploadMainImage = async function(inputId, e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const base64 = await processImageFile(file);
+
+    const input = document.getElementById(inputId);
+    if (input) input.value = base64;
+
+    window._tosoSyncImageFromUrl(inputId);
+
+    e.target.value = '';
+};
 
            initDemoData();
 

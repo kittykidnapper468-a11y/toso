@@ -169,16 +169,90 @@ notes
             });
         }
 
-        const itemTotal = price * quantity;
+                const itemTotal = price * quantity;
 
         subtotal += itemTotal;
+
+        // ========================================
+        // VALIDATE ITEM IMAGE (snapshot for order)
+        // Cap at 500KB to protect MongoDB 16MB doc limit
+        // ========================================
+
+        const rawItemImage =
+            typeof item.image === "string"
+                ? item.image.trim()
+                : "";
+
+        const MAX_ITEM_IMAGE_LENGTH = 500 * 1024; // 500KB per item
+
+        const safeItemImage =
+            rawItemImage.length > MAX_ITEM_IMAGE_LENGTH
+                ? ""
+                : rawItemImage;
+
+        // ========================================
+        // VALIDATE SELECTED OPTIONS
+        // ========================================
+
+        const rawSelections =
+            Array.isArray(item.selectedOptions)
+                ? item.selectedOptions
+                : [];
+
+        const validatedSelections = [];
+
+        for (const sel of rawSelections) {
+            if (!sel || typeof sel !== "object") continue;
+
+            const groupLabel =
+                typeof sel.groupLabel === "string"
+                    ? sel.groupLabel.trim()
+                    : "";
+
+            if (!groupLabel) continue;
+
+            const groupType =
+                sel.groupType === "multi" ? "multi" : "single";
+
+            const groupSelections = [];
+
+            if (Array.isArray(sel.selection)) {
+                for (const s of sel.selection) {
+                    if (!s || typeof s !== "object") continue;
+
+                    const selName =
+                        typeof s.name === "string"
+                            ? s.name.trim()
+                            : "";
+
+                    if (!selName) continue;
+
+                    const selPrice = Number(s.price);
+
+                    if (!Number.isFinite(selPrice) || selPrice < 0) continue;
+
+                    groupSelections.push({
+                        name: selName,
+                        price: selPrice
+                    });
+                }
+            }
+
+            validatedSelections.push({
+                groupLabel,
+                groupType,
+                selection: groupSelections
+            });
+        }
 
         validatedItems.push({
             productId: item.productId || null,
             name: item.name.trim(),
             price,
             quantity,
-            itemTotal
+            itemTotal,
+            image: safeItemImage,
+            selectedOptions: validatedSelections
         });
     }
 

@@ -5,21 +5,77 @@ const router = express.Router();
 const { getDb } = require("../config/db");
 
 // ========================================
+// SANITIZE OPTIONS
+// ========================================
+
+function sanitizeOptions(rawOptions) {
+    if (!Array.isArray(rawOptions)) return [];
+
+    const cleaned = [];
+
+    for (const g of rawOptions) {
+        if (!g || typeof g !== "object") continue;
+
+        const label =
+            typeof g.label === "string"
+                ? g.label.trim()
+                : "";
+
+        if (!label) continue;
+
+        const type = g.type === "multi" ? "multi" : "single";
+        const required = type === "single" && g.required === true;
+
+        const items = [];
+
+        if (Array.isArray(g.items)) {
+            for (const it of g.items) {
+                if (!it || typeof it !== "object") continue;
+
+                const name =
+                    typeof it.name === "string"
+                        ? it.name.trim()
+                        : "";
+
+                if (!name) continue;
+
+                const price = Number(it.price);
+
+                if (!Number.isFinite(price) || price < 0) continue;
+
+                items.push({ name, price });
+            }
+        }
+
+        if (items.length === 0) continue;
+
+        cleaned.push({
+            id:
+                typeof g.id === "string" && g.id.trim()
+                    ? g.id.trim()
+                    : `grp_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+            label,
+            type,
+            required,
+            items
+        });
+    }
+
+    return cleaned;
+}
+
+// ========================================
 // GET /api/chefs-special
-// GET ALL CHEF'S SPECIAL ITEMS
 // ========================================
 
 router.get("/", async (req, res) => {
     try {
-
         const db = getDb();
 
         const chefsSpecials = await db
             .collection("chefsSpecial")
             .find({})
-            .sort({
-                createdAt: -1
-            })
+            .sort({ createdAt: -1 })
             .toArray();
 
         return res.status(200).json({
@@ -29,11 +85,7 @@ router.get("/", async (req, res) => {
         });
 
     } catch (error) {
-
-        console.error(
-            "❌ Error fetching Chef's Special items:"
-        );
-
+        console.error("❌ Error fetching Chef's Special items:");
         console.error(error);
 
         return res.status(500).json({
@@ -43,123 +95,71 @@ router.get("/", async (req, res) => {
     }
 });
 
-
 // ========================================
 // POST /api/chefs-special
-// CREATE NEW CHEF'S SPECIAL ITEM
 // ========================================
 
 router.post("/", async (req, res) => {
     try {
-
         const {
             name,
             category,
             price,
             description,
+            pageDescription,
             image,
-            available
+            gallery,        
+            available,
+            options
         } = req.body;
 
-
-        // ========================================
-        // 1. VALIDATE NAME
-        // ========================================
-
-        if (
-            !name ||
-            typeof name !== "string" ||
-            !name.trim()
-        ) {
+        if (!name || typeof name !== "string" || !name.trim()) {
             return res.status(400).json({
                 success: false,
                 message: "Chef's Special name is required."
             });
         }
 
-
-        // ========================================
-        // 2. VALIDATE CATEGORY
-        // ========================================
-
-        if (
-            !category ||
-            typeof category !== "string" ||
-            !category.trim()
-        ) {
+        if (!category || typeof category !== "string" || !category.trim()) {
             return res.status(400).json({
                 success: false,
                 message: "Chef's Special category is required."
             });
         }
 
-
-        // ========================================
-        // 3. VALIDATE PRICE
-        // ========================================
-
         const normalizedPrice = Number(price);
 
-        if (
-            !Number.isFinite(normalizedPrice) ||
-            normalizedPrice <= 0
-        ) {
+        if (!Number.isFinite(normalizedPrice) || normalizedPrice <= 0) {
             return res.status(400).json({
                 success: false,
-                message:
-                    "Chef's Special price must be greater than 0."
+                message: "Chef's Special price must be greater than 0."
             });
         }
-
-
-        // ========================================
-        // 4. NORMALIZE OTHER FIELDS
-        // ========================================
-
-        const normalizedDescription =
-            typeof description === "string"
-                ? description.trim()
-                : "";
-
-        const normalizedImage =
-            typeof image === "string"
-                ? image.trim()
-                : "";
-
-        const normalizedAvailable =
-            available !== false;
-
-
-        // ========================================
-        // 5. CREATE DOCUMENT
-        // ========================================
 
         const now = new Date();
 
         const newChefSpecial = {
-
             name: name.trim(),
-
-            category:
-                category.trim().toLowerCase(),
-
+            category: category.trim().toLowerCase(),
             price: normalizedPrice,
-
-            description: normalizedDescription,
-
-            image: normalizedImage,
-
-            available: normalizedAvailable,
-
+            description:
+                typeof description === "string"
+                    ? description.trim()
+                    : "",
+            pageDescription:
+                typeof pageDescription === "string" ? pageDescription.trim() : "",
+            image:
+                typeof image === "string"
+                    ? image.trim()
+                    : "",
+            gallery: Array.isArray(gallery) 
+                ? gallery.filter(url => typeof url === "string" && url.trim() !== "").map(url => url.trim()) 
+                : [],
+            available: available !== false,
+            options: sanitizeOptions(options),
             createdAt: now,
-
             updatedAt: now
         };
-
-
-        // ========================================
-        // 6. SAVE TO MONGODB
-        // ========================================
 
         const db = getDb();
 
@@ -167,381 +167,221 @@ router.post("/", async (req, res) => {
             .collection("chefsSpecial")
             .insertOne(newChefSpecial);
 
-
-
-            const io = req.app.get("io");
-
-io.emit("chefSpecialUpdated", {
-    action: "added"
-});
-        // ========================================
-        // 7. RETURN CREATED ITEM
-        // ========================================
+        const io = req.app.get("io");
+        if (io) io.emit("chefSpecialUpdated", { action: "added" });
 
         return res.status(201).json({
-
             success: true,
-
-            message:
-                "Chef's Special created successfully.",
-
-            data: {
-                ...newChefSpecial,
-                _id: result.insertedId
-            }
-
+            message: "Chef's Special created successfully.",
+            data: { ...newChefSpecial, _id: result.insertedId }
         });
 
     } catch (error) {
-
-        console.error(
-            "❌ Error creating Chef's Special:"
-        );
-
+        console.error("❌ Error creating Chef's Special:");
         console.error(error);
 
         return res.status(500).json({
             success: false,
-            message:
-                "Failed to create Chef's Special."
+            message: "Failed to create Chef's Special."
         });
     }
 });
 
-
 // ========================================
 // PATCH /api/chefs-special/:id
-// UPDATE CHEF'S SPECIAL ITEM
 // ========================================
 
 router.patch("/:id", async (req, res) => {
     try {
-
         const { id } = req.params;
-
         const {
             name,
             category,
             price,
             description,
+            pageDescription,
             image,
-            available
+            gallery,        
+            available,
+            options
         } = req.body;
 
         const { ObjectId } = require("mongodb");
 
-
-        // ========================================
-        // 1. VALIDATE OBJECT ID
-        // ========================================
-
         if (!ObjectId.isValid(id)) {
-
             return res.status(400).json({
                 success: false,
-                message:
-                    "Invalid Chef's Special ID."
+                message: "Invalid Chef's Special ID."
             });
         }
 
-
         const objectId = new ObjectId(id);
-
-
-        // ========================================
-        // 2. CHECK ITEM EXISTS
-        // ========================================
 
         const db = getDb();
 
         const existingItem = await db
             .collection("chefsSpecial")
-            .findOne({
-                _id: objectId
-            });
-
+            .findOne({ _id: objectId });
 
         if (!existingItem) {
-
             return res.status(404).json({
                 success: false,
-                message:
-                    "Chef's Special item not found."
+                message: "Chef's Special item not found."
             });
         }
-
-
-        // ========================================
-        // 3. BUILD UPDATE
-        // ========================================
 
         const updateFields = {};
 
-
-        // NAME
         if (name !== undefined) {
-
-            if (
-                typeof name !== "string" ||
-                !name.trim()
-            ) {
+            if (typeof name !== "string" || !name.trim()) {
                 return res.status(400).json({
                     success: false,
-                    message:
-                        "Chef's Special name cannot be empty."
+                    message: "Chef's Special name cannot be empty."
                 });
             }
-
             updateFields.name = name.trim();
         }
 
-
-        // CATEGORY
         if (category !== undefined) {
-
-            if (
-                typeof category !== "string" ||
-                !category.trim()
-            ) {
+            if (typeof category !== "string" || !category.trim()) {
                 return res.status(400).json({
                     success: false,
-                    message:
-                        "Chef's Special category cannot be empty."
+                    message: "Chef's Special category cannot be empty."
                 });
             }
-
-            updateFields.category =
-                category.trim().toLowerCase();
+            updateFields.category = category.trim().toLowerCase();
         }
 
-
-        // PRICE
         if (price !== undefined) {
-
-            const normalizedPrice =
-                Number(price);
-
-            if (
-                !Number.isFinite(normalizedPrice) ||
-                normalizedPrice <= 0
-            ) {
+            const normalizedPrice = Number(price);
+            if (!Number.isFinite(normalizedPrice) || normalizedPrice <= 0) {
                 return res.status(400).json({
                     success: false,
-                    message:
-                        "Chef's Special price must be greater than 0."
+                    message: "Chef's Special price must be greater than 0."
                 });
             }
-
-            updateFields.price =
-                normalizedPrice;
+            updateFields.price = normalizedPrice;
         }
 
-
-        // DESCRIPTION
         if (description !== undefined) {
-
             updateFields.description =
-                typeof description === "string"
-                    ? description.trim()
-                    : "";
+                typeof description === "string" ? description.trim() : "";
         }
 
-
-        // IMAGE
-        if (image !== undefined) {
-
+                if (image !== undefined) {
             updateFields.image =
-                typeof image === "string"
-                    ? image.trim()
-                    : "";
+                typeof image === "string" ? image.trim() : "";
         }
 
+        if (pageDescription !== undefined) {
+            updateFields.pageDescription =
+                typeof pageDescription === "string" ? pageDescription.trim() : "";
+        }
 
-        // AVAILABLE
+        if (gallery !== undefined) {
+            updateFields.gallery = Array.isArray(gallery) 
+                ? gallery.filter(url => typeof url === "string" && url.trim() !== "").map(url => url.trim()) 
+                : [];
+        }
+
         if (available !== undefined) {
-
-            updateFields.available =
-                Boolean(available);
+            updateFields.available = Boolean(available);
         }
 
+        if (options !== undefined) {
+            updateFields.options = sanitizeOptions(options);
+        }
 
-        // ========================================
-        // 4. UPDATED TIMESTAMP
-        // ========================================
+        if (options !== undefined) {
+            updateFields.options = sanitizeOptions(options);
+        }
 
-        updateFields.updatedAt =
-            new Date();
-
-
-        // ========================================
-        // 5. UPDATE DATABASE
-        // ========================================
+        updateFields.updatedAt = new Date();
 
         const result = await db
             .collection("chefsSpecial")
             .updateOne(
-                {
-                    _id: objectId
-                },
-                {
-                    $set: updateFields
-                }
+                { _id: objectId },
+                { $set: updateFields }
             );
 
-
-        // ========================================
-        // 6. CHECK UPDATE
-        // ========================================
-
         if (result.matchedCount === 0) {
-
             return res.status(404).json({
                 success: false,
-                message:
-                    "Chef's Special item not found."
+                message: "Chef's Special item not found."
             });
         }
 
-
-        // ========================================
-        // 7. GET UPDATED ITEM
-        // ========================================
-
         const updatedItem = await db
             .collection("chefsSpecial")
-            .findOne({
-                _id: objectId
-            });
+            .findOne({ _id: objectId });
 
-
-const io = req.app.get("io");
-
-io.emit("chefSpecialUpdated", {
-    action: "updated"
-});
-
-        // ========================================
-        // 8. RETURN UPDATED ITEM
-        // ========================================
+        const io = req.app.get("io");
+        if (io) io.emit("chefSpecialUpdated", { action: "updated" });
 
         return res.status(200).json({
-
             success: true,
-
-            message:
-                "Chef's Special updated successfully.",
-
+            message: "Chef's Special updated successfully.",
             data: updatedItem
-
         });
 
     } catch (error) {
-
-        console.error(
-            "❌ Error updating Chef's Special:"
-        );
-
+        console.error("❌ Error updating Chef's Special:");
         console.error(error);
 
         return res.status(500).json({
             success: false,
-            message:
-                "Failed to update Chef's Special."
+            message: "Failed to update Chef's Special."
         });
     }
 });
 
-
 // ========================================
 // DELETE /api/chefs-special/:id
-// DELETE CHEF'S SPECIAL ITEM
 // ========================================
 
 router.delete("/:id", async (req, res) => {
     try {
-
         const { id } = req.params;
-
         const { ObjectId } = require("mongodb");
 
-
-        // ========================================
-        // 1. VALIDATE OBJECT ID
-        // ========================================
-
         if (!ObjectId.isValid(id)) {
-
             return res.status(400).json({
                 success: false,
-                message:
-                    "Invalid Chef's Special ID."
+                message: "Invalid Chef's Special ID."
             });
         }
-
-
-        // ========================================
-        // 2. DELETE ITEM
-        // ========================================
 
         const db = getDb();
 
         const result = await db
             .collection("chefsSpecial")
-            .deleteOne({
-                _id: new ObjectId(id)
-            });
-
-
-        // ========================================
-        // 3. CHECK RESULT
-        // ========================================
+            .deleteOne({ _id: new ObjectId(id) });
 
         if (result.deletedCount !== 1) {
-
             return res.status(404).json({
                 success: false,
-                message:
-                    "Chef's Special item not found."
+                message: "Chef's Special item not found."
             });
         }
 
-
         const io = req.app.get("io");
-
-io.emit("chefSpecialUpdated", {
-    action: "deleted"
-});
-
-        // ========================================
-        // 4. RETURN SUCCESS
-        // ========================================
-
-
+        if (io) io.emit("chefSpecialUpdated", { action: "deleted" });
 
         return res.status(200).json({
-
             success: true,
-
-            message:
-                "Chef's Special deleted successfully."
-
+            message: "Chef's Special deleted successfully."
         });
 
     } catch (error) {
-
-        console.error(
-            "❌ Error deleting Chef's Special:"
-        );
-
+        console.error("❌ Error deleting Chef's Special:");
         console.error(error);
 
         return res.status(500).json({
             success: false,
-            message:
-                "Failed to delete Chef's Special."
+            message: "Failed to delete Chef's Special."
         });
     }
 });
-
 
 module.exports = router;
